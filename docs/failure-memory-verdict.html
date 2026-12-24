@@ -1,0 +1,408 @@
+<title>The Cost of Losing</title>
+<style>
+  :root {
+    --ground:#E9ECE6;
+    --surface:#F6F8F3;
+    --surface-2:#DFE4DB;
+    --ink:#171C18;
+    --ink-2:#4E574F;
+    --ink-3:#7C857D;
+    --rule:#C6CDC2;
+    --accent:#2F6A1E;
+    --accent-soft:#2f6a1e1a;
+    --dead:#9E3D26;
+    --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --font-body:"Charter","Bitstream Charter","Iowan Old Style",Georgia,serif;
+    --font-mono:ui-monospace,"Cascadia Mono","Consolas","DejaVu Sans Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:#0E1210; --surface:#161B18; --surface-2:#1E2521;
+      --ink:#E4E9E2; --ink-2:#A3AEA5; --ink-3:#7A857C; --rule:#2A332D;
+      --accent:#8FC24C; --accent-soft:#8fc24c1f; --dead:#E08363;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground:#0E1210; --surface:#161B18; --surface-2:#1E2521;
+    --ink:#E4E9E2; --ink-2:#A3AEA5; --ink-3:#7A857C; --rule:#2A332D;
+    --accent:#8FC24C; --accent-soft:#8fc24c1f; --dead:#E08363;
+  }
+
+  body {
+    background:var(--ground); color:var(--ink);
+    font-family:var(--font-body); font-size:17px; line-height:1.6;
+    margin:0; padding:clamp(1.5rem,4vw,4rem) clamp(1rem,5vw,2rem) 6rem;
+  }
+  .page { max-width:74ch; margin:0 auto; display:flex; flex-direction:column; gap:2.75rem; }
+
+  h1,h2,h3 { font-family:var(--font-display); text-wrap:balance; margin:0; font-weight:600; }
+  h1 { font-size:clamp(2.4rem,6vw,3.6rem); line-height:1.05; letter-spacing:-0.015em; }
+  h2 { font-size:1.55rem; line-height:1.2; }
+  h3 { font-size:1.05rem; }
+  p { margin:0; max-width:66ch; }
+
+  .eyebrow { font-family:var(--font-mono); font-size:.72rem; text-transform:uppercase;
+    letter-spacing:.16em; color:var(--ink-3); }
+  .stack-tight { display:flex; flex-direction:column; gap:.5rem; }
+
+  header.hero { display:flex; flex-direction:column; gap:1.4rem; }
+  .stamp { align-self:flex-start; font-family:var(--font-mono); font-size:.8rem;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--accent);
+    background:var(--accent-soft); border:1px solid var(--accent);
+    border-radius:2px; padding:.4rem .7rem; }
+  .lede { font-size:1.2rem; color:var(--ink-2); max-width:60ch; }
+
+  .headline-figures { display:grid; gap:1px; background:var(--rule);
+    border:1px solid var(--rule); border-radius:3px; overflow:hidden;
+    grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); }
+  .fig { background:var(--surface); padding:1.1rem 1.2rem; display:flex;
+    flex-direction:column; gap:.3rem; }
+  .fig .n { font-family:var(--font-display); font-size:2.1rem; line-height:1;
+    font-variant-numeric:tabular-nums; }
+  .fig .n.good { color:var(--accent); }
+  .fig .k { font-family:var(--font-mono); font-size:.68rem; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--ink-3); }
+  .fig .sub { font-size:.86rem; color:var(--ink-2); }
+
+  section { display:flex; flex-direction:column; gap:1rem; }
+  .rule-top { border-top:1px solid var(--rule); padding-top:1.6rem; }
+
+  .panel { background:var(--surface); border:1px solid var(--rule); border-radius:3px;
+    padding:1.25rem; display:flex; flex-direction:column; gap:.9rem; }
+  .chart-scroll { overflow-x:auto; }
+  svg { display:block; min-width:520px; width:100%; height:auto; }
+  .caption { font-size:.88rem; color:var(--ink-2); max-width:64ch; }
+
+  .legend { display:flex; flex-wrap:wrap; gap:1.1rem; font-family:var(--font-mono);
+    font-size:.72rem; letter-spacing:.06em; color:var(--ink-2); }
+  .legend span { display:inline-flex; align-items:center; gap:.45rem; }
+  .swatch { width:16px; height:2px; display:inline-block; }
+  .swatch.dash { background:repeating-linear-gradient(90deg,var(--ink-3) 0 4px,transparent 4px 8px); }
+
+  table { border-collapse:collapse; width:100%; font-size:.92rem; }
+  .table-scroll { overflow-x:auto; }
+  th,td { text-align:right; padding:.5rem .7rem; border-bottom:1px solid var(--rule); white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  thead th { font-family:var(--font-mono); font-size:.68rem; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-3); font-weight:400; }
+  td.num { font-variant-numeric:tabular-nums; font-family:var(--font-mono); font-size:.86rem; }
+  tbody tr:last-child td { border-bottom:none; }
+  td.good { color:var(--accent); }
+
+  blockquote { margin:0; padding-left:1.1rem; border-left:2px solid var(--accent);
+    color:var(--ink); font-size:1.08rem; }
+  code { font-family:var(--font-mono); font-size:.86em; background:var(--surface-2);
+    padding:.1em .35em; border-radius:2px; }
+  ul { margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:.45rem; max-width:64ch; }
+  footer { border-top:1px solid var(--rule); padding-top:1.2rem; font-size:.84rem;
+    color:var(--ink-3); font-family:var(--font-mono); }
+</style>
+
+<div class="page">
+
+  <header class="hero">
+    <div class="eyebrow">Ratchet &middot; failure memory &middot; 15 August 2026</div>
+    <h1>The expensive thing was never the win.</h1>
+    <span class="stamp">Supported &mdash; 75.4% against a 20% bar</span>
+    <p class="lede">
+      Remembering which rung <em>worked</em> saved 1.0% and died. Remembering
+      which domains <em>lost</em> cut cost per URL from 8.03 rung units to 1.98
+      on the identical 160-domain corpus, while the stateless control did not
+      move at all.
+    </p>
+  </header>
+
+  <div class="headline-figures">
+    <div class="fig">
+      <span class="k">Cost per URL, pass 1 &rarr; 3</span>
+      <span class="n good">&minus;75.4%</span>
+      <span class="sub">8.03 &rarr; 1.98 rung units. Control: 8.345 &rarr; 8.345.</span>
+    </div>
+    <div class="fig">
+      <span class="k">Success rate</span>
+      <span class="n">65.0%</span>
+      <span class="sub">Up from 64.4%. Zero wins lost. The kill condition held.</span>
+    </div>
+    <div class="fig">
+      <span class="k">Saving traced to caps</span>
+      <span class="n good">98.7%</span>
+      <span class="sub">Of the 969 units saved. It is the mechanism, not drift.</span>
+    </div>
+  </div>
+
+  <section class="rule-top">
+    <h2>What changed</h2>
+    <p>
+      Ratchet's memory wrote a rung only when a fetch succeeded. A domain that
+      lost the entire ladder was therefore forgotten, and got climbed to a
+      25-unit browser again on the next pass, and the one after. The previous
+      run measured 80.1% of all cost going to URLs that never returned a page.
+    </p>
+    <p>
+      Memory now records the rung on failure too, counts consecutive
+      whole-ladder losses, and after two in a row pins the domain to the best
+      rung that ever actually returned a page &mdash; rung 1 if none ever did.
+      Two guards stop it stealing wins: any success anywhere on the domain
+      clears the streak, and every tenth run under a cap ignores the cap so a
+      site that fixes its defences is found again.
+    </p>
+  </section>
+
+  <section class="panel">
+    <div class="stack-tight">
+      <h3>Cost per URL across passes</h3>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--accent)"></i> memory arm</span>
+        <span><i class="swatch dash"></i> stateless control</span>
+      </div>
+    </div>
+    <div class="chart-scroll">
+      <svg viewBox="0 0 720 300" role="img" aria-label="Memory arm cost per URL falls from 8.03 to 1.98 rung units by pass 3 while the control stays at 8.3.">
+        <g stroke="var(--rule)" stroke-width="1">
+          <line x1="70" y1="250" x2="700" y2="250"></line>
+          <line x1="70" y1="180" x2="700" y2="180"></line>
+          <line x1="70" y1="110" x2="700" y2="110"></line>
+          <line x1="70" y1="40"  x2="700" y2="40"></line>
+        </g>
+        <g fill="var(--ink-3)" font-family="ui-monospace,monospace" font-size="12" text-anchor="end">
+          <text x="60" y="254">0</text><text x="60" y="184">3</text>
+          <text x="60" y="114">6</text><text x="60" y="44">9</text>
+        </g>
+        <g fill="var(--ink-3)" font-family="ui-monospace,monospace" font-size="12" text-anchor="middle">
+          <text x="120" y="276">pass 1</text>
+          <text x="380" y="276">pass 2 &mdash; caps form</text>
+          <text x="640" y="276">pass 3</text>
+        </g>
+        <polyline points="120,55.3 380,62.6 640,55.3" fill="none"
+                  stroke="var(--ink-3)" stroke-width="2" stroke-dasharray="5 5"></polyline>
+        <polyline points="120,62.6 380,56.9 640,203.9" fill="none"
+                  stroke="var(--accent)" stroke-width="2.5"></polyline>
+        <g fill="var(--ink-3)">
+          <circle cx="120" cy="55.3" r="4"></circle>
+          <circle cx="380" cy="62.6" r="4"></circle>
+          <circle cx="640" cy="55.3" r="4"></circle>
+        </g>
+        <g fill="var(--accent)">
+          <circle cx="120" cy="62.6" r="4.5"></circle>
+          <circle cx="380" cy="56.9" r="4.5"></circle>
+          <circle cx="640" cy="203.9" r="6"></circle>
+        </g>
+        <g font-family="ui-monospace,monospace" font-size="12" fill="var(--ink-2)">
+          <text x="120" y="84" text-anchor="middle">8.03</text>
+          <text x="640" y="228" text-anchor="middle">1.98</text>
+          <text x="640" y="42" text-anchor="middle" fill="var(--ink-3)">8.35</text>
+        </g>
+      </svg>
+    </div>
+    <p class="caption">
+      Zero-based axis, unlike the previous run's chart, because this time the
+      movement is large enough to survive one. Nothing happens until pass 2
+      because this corpus holds one URL per domain, so a domain can only record
+      one loss per pass. A real crawl hitting many pages per host caps inside a
+      single run.
+    </p>
+  </section>
+
+  <section class="panel">
+    <div class="stack-tight">
+      <h3>Cost per URL spent on pages that failed</h3>
+      <p class="caption">The metric the change exists for.</p>
+    </div>
+    <div class="chart-scroll">
+      <svg viewBox="0 0 720 300" role="img" aria-label="Wasted cost per URL falls from 6.57 to 0.27 for the memory arm and stays at 6.56 for the control.">
+        <g stroke="var(--rule)" stroke-width="1">
+          <line x1="70" y1="250" x2="700" y2="250"></line>
+          <line x1="70" y1="145" x2="700" y2="145"></line>
+          <line x1="70" y1="40"  x2="700" y2="40"></line>
+        </g>
+        <g fill="var(--ink-3)" font-family="ui-monospace,monospace" font-size="12" text-anchor="end">
+          <text x="60" y="254">0</text><text x="60" y="149">3.5</text><text x="60" y="44">7</text>
+        </g>
+        <g fill="var(--ink-3)" font-family="ui-monospace,monospace" font-size="12" text-anchor="middle">
+          <text x="120" y="276">pass 1</text><text x="380" y="276">pass 2</text><text x="640" y="276">pass 3</text>
+        </g>
+        <polyline points="120,53.1 380,62.9 640,53.1" fill="none"
+                  stroke="var(--ink-3)" stroke-width="2" stroke-dasharray="5 5"></polyline>
+        <polyline points="120,53.0 380,53.1 640,241.9" fill="none"
+                  stroke="var(--accent)" stroke-width="2.5"></polyline>
+        <g fill="var(--ink-3)">
+          <circle cx="120" cy="53.1" r="4"></circle><circle cx="380" cy="62.9" r="4"></circle>
+          <circle cx="640" cy="53.1" r="4"></circle>
+        </g>
+        <g fill="var(--accent)">
+          <circle cx="120" cy="53.0" r="4.5"></circle><circle cx="380" cy="53.1" r="4.5"></circle>
+          <circle cx="640" cy="241.9" r="6"></circle>
+        </g>
+        <g font-family="ui-monospace,monospace" font-size="12" fill="var(--ink-2)">
+          <text x="120" y="80" text-anchor="middle">6.57</text>
+          <text x="640" y="234" text-anchor="middle">0.27</text>
+        </g>
+      </svg>
+    </div>
+    <p class="caption">
+      Wasted cost per URL fell 95.9%, from 6.57 rung units to 0.27. The control
+      arm ended exactly where it started, at 6.56.
+    </p>
+  </section>
+
+  <section class="rule-top">
+    <h2>Where the saving came from, unit by unit</h2>
+    <p>
+      Cost in rung units is arithmetic, not statistics, so the saving can be
+      traced rather than inferred. Forty-three domains got capped &mdash; every
+      one of them a domain that had never once returned a page in six arm-passes.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Memory arm, total rung units</th><th>Pass 1</th><th>Pass 3</th><th>Change</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>43 capped domains</td><td class="num">999.0</td><td class="num">43.0</td><td class="num good">&minus;95.7%</td></tr>
+          <tr><td>the other 117</td><td class="num">286.2</td><td class="num">273.2</td><td class="num">&minus;4.5%</td></tr>
+          <tr><td>whole corpus</td><td class="num">1285.2</td><td class="num">316.2</td><td class="num good">&minus;75.4%</td></tr>
+          <tr><td>stateless control</td><td class="num">1335.2</td><td class="num">1335.2</td><td class="num">0.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <blockquote>
+      98.7% of the 969 units saved came from the capped domains. The remaining
+      1.3% is noise on domains the change never touched &mdash; and the control
+      arm, run on the same corpus in alternating order, landed on the identical
+      total both times.
+    </blockquote>
+    <p>
+      Wall-clock followed: 569s to 277s for the pass, 60% of that saving on the
+      capped domains alone.
+    </p>
+  </section>
+
+  <section class="rule-top">
+    <h2>The kill condition</h2>
+    <p>
+      Fixed before the data: a cap that buys its saving by abandoning winnable
+      pages is not a saving. A cheaper crawl that fetches less is trivial to
+      produce and worth nothing.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th></th><th>Pass 1</th><th>Pass 2</th><th>Pass 3</th></tr></thead>
+        <tbody>
+          <tr><td>memory success rate</td><td class="num">63.8%</td><td class="num">64.4%</td><td class="num good">65.0%</td></tr>
+          <tr><td>control success rate</td><td class="num">64.4%</td><td class="num">65.6%</td><td class="num">64.4%</td></tr>
+          <tr><td>capped URLs</td><td class="num">0</td><td class="num">0</td><td class="num">43</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      It held. Memory ended <em>above</em> both the control on the same pass and
+      its own pass 1. Comparing URL by URL, two wins were gained and
+      <strong>zero were lost</strong>. None of the 43 capped URLs succeeded in
+      any arm or any pass, so nothing was given up. Two further checks against
+      the dangerous failure mode &mdash; a wrong ACCEPT is worse than a failed
+      fetch &mdash; came back clean: thin-page accepts stayed flat at 2, and the
+      median successful payload rose from 139KB to 164KB. The ladder is not
+      settling for worse pages to look cheap.
+    </p>
+  </section>
+
+  <section class="rule-top">
+    <h2>What this number is not</h2>
+    <ul>
+      <li><strong>75.4% is the unprobed figure.</strong> The cap is re-probed
+        every tenth run, and with one URL per domain per pass that probe never
+        fired in three passes. Amortising a 22.2-unit climb over ten runs puts
+        steady state at <strong>2.57 units per URL, a 68.0% drop</strong>. Still
+        three times the bar, but 68 is the number to quote, not 75.</li>
+      <li><strong>It is corpus-shaped.</strong> 43 of 160 domains were
+        permanently unfetchable at this ceiling. A corpus of mostly-cooperative
+        sites has less to save, because it was wasting less.</li>
+      <li><strong>The placebo cohort is noisy on cost.</strong> Memory moved
+        +21.6% and the control &minus;21.6% on the 104 URLs where the change is
+        inert &mdash; equal and opposite, which is the signature of a few sites
+        flipping in and out of a browser climb, not of a trend. That is why the
+        headline rests on the unit ledger above rather than on a
+        difference-in-differences, which for wall-clock still shows warming
+        worth about 10 points.</li>
+      <li><strong>Recall risk is real and bounded.</strong> A site that is down
+        for two passes gets capped for up to ten runs. The probe is the only
+        thing standing between this and a permanent blacklist, and its cadence
+        has not been tuned against a corpus with intermittent outages.</li>
+    </ul>
+  </section>
+
+  <section class="rule-top">
+    <h2>The same result in money</h2>
+    <p>
+      Rung units are an internal gradient and mean nothing to whoever pays the
+      bill. Priced against self-hosting estimates, the run reads as cost per
+      page <em>actually delivered</em> &mdash; the number that survives the
+      sharpest objection to all of this, which is &ldquo;you only saved money by
+      fetching less.&rdquo;
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Cost per page delivered</th><th>Pass 1</th><th>Pass 3</th><th>vs control</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>rung memory (dead thesis)</td><td class="num">12.60</td><td class="num">12.24</td><td class="num">&minus;0.1%</td></tr>
+          <tr><td>failure memory</td><td class="num">12.60</td><td class="num good">3.04</td><td class="num good">&minus;76.5%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">
+      Rung units per successful page, memory arm, both runs on the identical
+      corpus. The control arm sat at 12.96 in pass 3.
+    </p>
+
+    <h3 style="margin-top:1rem">What the capped domains are worth</h3>
+    <p>
+      A cap is not the same as giving up once a paid unlocking service is
+      available as a top rung. The 43 domains that beat every self-hosted rung
+      stop being failures and become a priced list &mdash; which is a decision
+      someone can make, and a flat cost curve is not.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Same 141 pages, two ways</th><th>Cost</th><th>Per 1,000 pages</th></tr></thead>
+        <tbody>
+          <tr><td>buy every page from an unlocker</td><td class="num">$0.4217</td><td class="num">$3.00</td></tr>
+          <tr><td>ratchet first, buy only the remainder</td><td class="num good">$0.1160</td><td class="num good">$0.83</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">
+      <strong>Projection, not a measurement</strong> &mdash; ratchet has never
+      called a paid service, and this assumes an 85% hit rate on the capped
+      domains at $3 per 1,000 successes. The measured part is <em>which
+      domains belong on that list</em>. The gap widens under pessimistic
+      assumptions: at a 50% hit rate and $5 per 1,000, it becomes 81.9%.
+      Reproduce with <code>python bench/money.py</code>, offline, at your
+      own prices.
+    </p>
+  </section>
+
+  <section class="rule-top">
+    <h2>The verdict</h2>
+    <p>
+      Failure memory is supported. Cost per URL fell 75.4% measured, 68.0%
+      corrected for the probe, against a 20% bar set before the run and a
+      control arm that did not move a single unit. The success rate went up.
+    </p>
+    <p>
+      The thesis Ratchet started with was that remembering the winning rung
+      compounds. It does not &mdash; the ceiling on that is 1.5%. What compounds
+      is remembering the losses. Every scraper on GitHub retries the domain that
+      has beaten it every time, forever, because none of them write down that it
+      lost.
+    </p>
+  </section>
+
+  <footer>
+    160 public domains &middot; 3 passes &middot; 2 arms &middot; alternating order &middot;
+    identical corpus to the rung run &middot; robots.txt honoured &middot;
+    min interval 1.5s per domain &middot; ceiling rung 3
+  </footer>
+
+</div>

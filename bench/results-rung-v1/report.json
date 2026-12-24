@@ -1,0 +1,746 @@
+{
+  "config": {
+    "passes": 3,
+    "per_domain": 1,
+    "limit": 0,
+    "interval": 1.5,
+    "timeout": 12.0,
+    "max_attempts": 3,
+    "max_per_rung": 1,
+    "ceiling": 3,
+    "out": "bench/results"
+  },
+  "url_count": 160,
+  "passes": [
+    {
+      "pass": 1,
+      "memory": {
+        "urls": 160,
+        "ok": 104,
+        "success_rate": 0.65,
+        "total_cost": 1310.2,
+        "cost_per_url": 8.1888,
+        "cost_per_success": 12.5981,
+        "attempts_per_url": 1.275,
+        "climb_rate": 0.325,
+        "rung_mix": {
+          "plain": 95,
+          "chrome": 46,
+          "impersonate": 6
+        },
+        "outcome_mix": {
+          "ok_thin": 2,
+          "ok": 102,
+          "empty_render": 5,
+          "robots_denied": 13,
+          "challenge": 23,
+          "captcha": 4,
+          "network": 5,
+          "rate_limited": 3,
+          "unknown": 1,
+          "forbidden": 2
+        },
+        "wall_seconds": 646.9
+      },
+      "control": {
+        "urls": 160,
+        "ok": 106,
+        "success_rate": 0.6625,
+        "total_cost": 1285.0,
+        "cost_per_url": 8.0313,
+        "cost_per_success": 12.1226,
+        "attempts_per_url": 1.2688,
+        "climb_rate": 0.3187,
+        "rung_mix": {
+          "plain": 97,
+          "chrome": 45,
+          "impersonate": 6
+        },
+        "outcome_mix": {
+          "ok_thin": 2,
+          "ok": 104,
+          "empty_render": 5,
+          "robots_denied": 12,
+          "challenge": 24,
+          "captcha": 3,
+          "network": 3,
+          "rate_limited": 3,
+          "unknown": 1,
+          "forbidden": 3
+        },
+        "wall_seconds": 556.7
+      },
+      "memory_by_tier": {
+        "easy": {
+          "urls": 30,
+          "ok": 29,
+          "success_rate": 0.9667,
+          "total_cost": 80.0,
+          "cost_per_url": 2.6667,
+          "cost_per_success": 2.7586,
+          "attempts_per_url": 1.0667,
+          "climb_rate": 0.0667,
+          "rung_mix": {
+            "plain": 28,
+            "chrome": 2
+          },
+          "outcome_mix": {
+            "ok_thin": 1,
+            "ok": 28,
+            "empty_render": 1
+          }
+        },
+        "medium": {
+          "urls": 50,
+          "ok": 38,
+          "success_rate": 0.76,
+          "total_cost": 353.0,
+          "cost_per_url": 7.06,
+          "cost_per_success": 9.2895,
+          "attempts_per_url": 1.28,
+          "climb_rate": 0.34,
+          "rung_mix": {
+            "plain": 30,
+            "chrome": 12,
+            "impersonate": 5
+          },
+          "outcome_mix": {
+            "ok": 38,
+            "robots_denied": 3,
+            "challenge": 4,
+            "captcha": 2,
+            "empty_render": 2,
+            "network": 1
+          }
+        },
+        "gov": {
+          "urls": 30,
+          "ok": 21,
+          "success_rate": 0.7,
+          "total_cost": 280.2,
+          "cost_per_url": 9.34,
+          "cost_per_success": 13.3429,
+          "attempts_per_url": 1.3333,
+          "climb_rate": 0.3333,
+          "rung_mix": {
+            "plain": 19,
+            "chrome": 10
+          },
+          "outcome_mix": {
+            "ok": 21,
+            "empty_render": 1,
+            "challenge": 5,
+            "robots_denied": 1,
+            "network": 1,
+            "captcha": 1
+          }
+        },
+        "hard": {
+          "urls": 50,
+          "ok": 16,
+          "success_rate": 0.32,
+          "total_cost": 597.0,
+          "cost_per_url": 11.94,
+          "cost_per_success": 37.3125,
+          "attempts_per_url": 1.36,
+          "climb_rate": 0.46,
+          "rung_mix": {
+            "chrome": 22,
+            "plain": 18,
+            "impersonate": 1
+          },
+          "outcome_mix": {
+            "challenge": 14,
+            "ok": 15,
+            "captcha": 1,
+            "rate_limited": 3,
+            "unknown": 1,
+            "empty_render": 1,
+            "ok_thin": 1,
+            "forbidden": 2,
+            "robots_denied": 9,
+            "network": 3
+          }
+        }
+      },
+      "control_by_tier": {
+        "easy": {
+          "urls": 30,
+          "ok": 29,
+          "success_rate": 0.9667,
+          "total_cost": 55.0,
+          "cost_per_url": 1.8333,
+          "cost_per_success": 1.8966,
+          "attempts_per_url": 1.0333,
+          "climb_rate": 0.0333,
+          "rung_mix": {
+            "plain": 29,
+            "chrome": 1
+          },
+          "outcome_mix": {
+            "ok_thin": 1,
+            "ok": 28,
+            "empty_render": 1
+          }
+        },
+        "medium": {
+          "urls": 50,
+          "ok": 39,
+          "success_rate": 0.78,
+          "total_cost": 379.0,
+          "cost_per_url": 7.58,
+          "cost_per_success": 9.7179,
+          "attempts_per_url": 1.32,
+          "climb_rate": 0.36,
+          "rung_mix": {
+            "plain": 30,
+            "chrome": 13,
+            "impersonate": 5
+          },
+          "outcome_mix": {
+            "ok": 39,
+            "robots_denied": 2,
+            "challenge": 4,
+            "captcha": 1,
+            "network": 2,
+            "empty_render": 2
+          }
+        },
+        "gov": {
+          "urls": 30,
+          "ok": 21,
+          "success_rate": 0.7,
+          "total_cost": 305.2,
+          "cost_per_url": 10.1733,
+          "cost_per_success": 14.5333,
+          "attempts_per_url": 1.3667,
+          "climb_rate": 0.3667,
+          "rung_mix": {
+            "plain": 18,
+            "chrome": 11
+          },
+          "outcome_mix": {
+            "ok": 21,
+            "empty_render": 1,
+            "challenge": 5,
+            "robots_denied": 1,
+            "network": 1,
+            "captcha": 1
+          }
+        },
+        "hard": {
+          "urls": 50,
+          "ok": 17,
+          "success_rate": 0.34,
+          "total_cost": 545.8,
+          "cost_per_url": 10.916,
+          "cost_per_success": 32.1059,
+          "attempts_per_url": 1.3,
+          "climb_rate": 0.42,
+          "rung_mix": {
+            "chrome": 20,
+            "plain": 20,
+            "impersonate": 1
+          },
+          "outcome_mix": {
+            "challenge": 15,
+            "ok": 16,
+            "rate_limited": 3,
+            "unknown": 1,
+            "empty_render": 1,
+            "ok_thin": 1,
+            "forbidden": 3,
+            "robots_denied": 9,
+            "captcha": 1
+          }
+        }
+      }
+    },
+    {
+      "pass": 2,
+      "memory": {
+        "urls": 160,
+        "ok": 106,
+        "success_rate": 0.6625,
+        "total_cost": 1299.2,
+        "cost_per_url": 8.12,
+        "cost_per_success": 12.2566,
+        "attempts_per_url": 1.2063,
+        "climb_rate": 0.25,
+        "rung_mix": {
+          "plain": 96,
+          "chrome": 46,
+          "impersonate": 6
+        },
+        "outcome_mix": {
+          "ok_thin": 3,
+          "ok": 103,
+          "empty_render": 5,
+          "robots_denied": 12,
+          "challenge": 21,
+          "captcha": 4,
+          "network": 5,
+          "forbidden": 4,
+          "unknown": 1,
+          "rate_limited": 2
+        },
+        "wall_seconds": 581.6
+      },
+      "control": {
+        "urls": 160,
+        "ok": 107,
+        "success_rate": 0.6687,
+        "total_cost": 1311.2,
+        "cost_per_url": 8.195,
+        "cost_per_success": 12.2542,
+        "attempts_per_url": 1.2812,
+        "climb_rate": 0.3312,
+        "rung_mix": {
+          "plain": 95,
+          "chrome": 46,
+          "impersonate": 7
+        },
+        "outcome_mix": {
+          "ok_thin": 2,
+          "ok": 105,
+          "empty_render": 4,
+          "robots_denied": 12,
+          "challenge": 24,
+          "captcha": 4,
+          "network": 2,
+          "rate_limited": 3,
+          "unknown": 1,
+          "forbidden": 3
+        },
+        "wall_seconds": 490.2
+      },
+      "memory_by_tier": {
+        "easy": {
+          "urls": 30,
+          "ok": 29,
+          "success_rate": 0.9667,
+          "total_cost": 79.0,
+          "cost_per_url": 2.6333,
+          "cost_per_success": 2.7241,
+          "attempts_per_url": 1.0333,
+          "climb_rate": 0.0333,
+          "rung_mix": {
+            "plain": 28,
+            "chrome": 2
+          },
+          "outcome_mix": {
+            "ok_thin": 1,
+            "ok": 28,
+            "empty_render": 1
+          }
+        },
+        "medium": {
+          "urls": 50,
+          "ok": 39,
+          "success_rate": 0.78,
+          "total_cost": 346.0,
+          "cost_per_url": 6.92,
+          "cost_per_success": 8.8718,
+          "attempts_per_url": 1.14,
+          "climb_rate": 0.18,
+          "rung_mix": {
+            "plain": 31,
+            "chrome": 12,
+            "impersonate": 5
+          },
+          "outcome_mix": {
+            "ok": 39,
+            "robots_denied": 2,
+            "challenge": 4,
+            "captcha": 2,
+            "empty_render": 2,
+            "network": 1
+          }
+        },
+        "gov": {
+          "urls": 30,
+          "ok": 21,
+          "success_rate": 0.7,
+          "total_cost": 278.2,
+          "cost_per_url": 9.2733,
+          "cost_per_success": 13.2476,
+          "attempts_per_url": 1.2667,
+          "climb_rate": 0.2667,
+          "rung_mix": {
+            "plain": 19,
+            "chrome": 10
+          },
+          "outcome_mix": {
+            "ok": 21,
+            "empty_render": 1,
+            "challenge": 5,
+            "robots_denied": 1,
+            "network": 1,
+            "captcha": 1
+          }
+        },
+        "hard": {
+          "urls": 50,
+          "ok": 17,
+          "success_rate": 0.34,
+          "total_cost": 596.0,
+          "cost_per_url": 11.92,
+          "cost_per_success": 35.0588,
+          "attempts_per_url": 1.34,
+          "climb_rate": 0.44,
+          "rung_mix": {
+            "chrome": 22,
+            "plain": 18,
+            "impersonate": 1
+          },
+          "outcome_mix": {
+            "ok_thin": 2,
+            "network": 3,
+            "ok": 15,
+            "forbidden": 4,
+            "unknown": 1,
+            "rate_limited": 2,
+            "empty_render": 1,
+            "challenge": 12,
+            "robots_denied": 9,
+            "captcha": 1
+          }
+        }
+      },
+      "control_by_tier": {
+        "easy": {
+          "urls": 30,
+          "ok": 29,
+          "success_rate": 0.9667,
+          "total_cost": 80.0,
+          "cost_per_url": 2.6667,
+          "cost_per_success": 2.7586,
+          "attempts_per_url": 1.0667,
+          "climb_rate": 0.0667,
+          "rung_mix": {
+            "plain": 28,
+            "chrome": 2
+          },
+          "outcome_mix": {
+            "ok_thin": 1,
+            "ok": 28,
+            "empty_render": 1
+          }
+        },
+        "medium": {
+          "urls": 50,
+          "ok": 40,
+          "success_rate": 0.8,
+          "total_cost": 354.0,
+          "cost_per_url": 7.08,
+          "cost_per_success": 8.85,
+          "attempts_per_url": 1.3,
+          "climb_rate": 0.34,
+          "rung_mix": {
+            "plain": 31,
+            "chrome": 12,
+            "impersonate": 5
+          },
+          "outcome_mix": {
+            "ok": 40,
+            "robots_denied": 2,
+            "challenge": 4,
+            "captcha": 2,
+            "empty_render": 1,
+            "network": 1
+          }
+        },
+        "gov": {
+          "urls": 30,
+          "ok": 21,
+          "success_rate": 0.7,
+          "total_cost": 305.2,
+          "cost_per_url": 10.1733,
+          "cost_per_success": 14.5333,
+          "attempts_per_url": 1.3667,
+          "climb_rate": 0.3667,
+          "rung_mix": {
+            "plain": 18,
+            "chrome": 11
+          },
+          "outcome_mix": {
+            "ok": 21,
+            "empty_render": 1,
+            "challenge": 5,
+            "robots_denied": 1,
+            "network": 1,
+            "captcha": 1
+          }
+        },
+        "hard": {
+          "urls": 50,
+          "ok": 17,
+          "success_rate": 0.34,
+          "total_cost": 572.0,
+          "cost_per_url": 11.44,
+          "cost_per_success": 33.6471,
+          "attempts_per_url": 1.34,
+          "climb_rate": 0.46,
+          "rung_mix": {
+            "chrome": 21,
+            "plain": 18,
+            "impersonate": 2
+          },
+          "outcome_mix": {
+            "challenge": 15,
+            "ok": 16,
+            "rate_limited": 3,
+            "unknown": 1,
+            "empty_render": 1,
+            "ok_thin": 1,
+            "forbidden": 3,
+            "robots_denied": 9,
+            "captcha": 1
+          }
+        }
+      }
+    },
+    {
+      "pass": 3,
+      "memory": {
+        "urls": 160,
+        "ok": 106,
+        "success_rate": 0.6625,
+        "total_cost": 1297.2,
+        "cost_per_url": 8.1075,
+        "cost_per_success": 12.2377,
+        "attempts_per_url": 1.1938,
+        "climb_rate": 0.2375,
+        "rung_mix": {
+          "plain": 96,
+          "chrome": 46,
+          "impersonate": 6
+        },
+        "outcome_mix": {
+          "ok_thin": 2,
+          "ok": 104,
+          "empty_render": 4,
+          "robots_denied": 12,
+          "challenge": 24,
+          "captcha": 4,
+          "network": 2,
+          "forbidden": 4,
+          "rate_limited": 3,
+          "unknown": 1
+        },
+        "wall_seconds": 454.9
+      },
+      "control": {
+        "urls": 160,
+        "ok": 105,
+        "success_rate": 0.6562,
+        "total_cost": 1286.2,
+        "cost_per_url": 8.0388,
+        "cost_per_success": 12.2495,
+        "attempts_per_url": 1.275,
+        "climb_rate": 0.3187,
+        "rung_mix": {
+          "plain": 97,
+          "chrome": 45,
+          "impersonate": 6
+        },
+        "outcome_mix": {
+          "ok_thin": 2,
+          "ok": 103,
+          "empty_render": 3,
+          "robots_denied": 12,
+          "challenge": 24,
+          "captcha": 5,
+          "network": 4,
+          "rate_limited": 3,
+          "unknown": 1,
+          "forbidden": 3
+        },
+        "wall_seconds": 496.8
+      },
+      "memory_by_tier": {
+        "easy": {
+          "urls": 30,
+          "ok": 29,
+          "success_rate": 0.9667,
+          "total_cost": 79.0,
+          "cost_per_url": 2.6333,
+          "cost_per_success": 2.7241,
+          "attempts_per_url": 1.0333,
+          "climb_rate": 0.0333,
+          "rung_mix": {
+            "plain": 28,
+            "chrome": 2
+          },
+          "outcome_mix": {
+            "ok_thin": 1,
+            "ok": 28,
+            "empty_render": 1
+          }
+        },
+        "medium": {
+          "urls": 50,
+          "ok": 40,
+          "success_rate": 0.8,
+          "total_cost": 345.0,
+          "cost_per_url": 6.9,
+          "cost_per_success": 8.625,
+          "attempts_per_url": 1.12,
+          "climb_rate": 0.16,
+          "rung_mix": {
+            "plain": 31,
+            "chrome": 12,
+            "impersonate": 5
+          },
+          "outcome_mix": {
+            "ok": 40,
+            "robots_denied": 2,
+            "challenge": 4,
+            "captcha": 2,
+            "empty_render": 1,
+            "network": 1
+          }
+        },
+        "gov": {
+          "urls": 30,
+          "ok": 21,
+          "success_rate": 0.7,
+          "total_cost": 278.2,
+          "cost_per_url": 9.2733,
+          "cost_per_success": 13.2476,
+          "attempts_per_url": 1.2667,
+          "climb_rate": 0.2667,
+          "rung_mix": {
+            "plain": 19,
+            "chrome": 10
+          },
+          "outcome_mix": {
+            "ok": 21,
+            "empty_render": 1,
+            "challenge": 5,
+            "robots_denied": 1,
+            "network": 1,
+            "captcha": 1
+          }
+        },
+        "hard": {
+          "urls": 50,
+          "ok": 16,
+          "success_rate": 0.32,
+          "total_cost": 595.0,
+          "cost_per_url": 11.9,
+          "cost_per_success": 37.1875,
+          "attempts_per_url": 1.32,
+          "climb_rate": 0.42,
+          "rung_mix": {
+            "chrome": 22,
+            "plain": 18,
+            "impersonate": 1
+          },
+          "outcome_mix": {
+            "ok": 15,
+            "challenge": 15,
+            "forbidden": 4,
+            "rate_limited": 3,
+            "unknown": 1,
+            "empty_render": 1,
+            "ok_thin": 1,
+            "robots_denied": 9,
+            "captcha": 1
+          }
+        }
+      },
+      "control_by_tier": {
+        "easy": {
+          "urls": 30,
+          "ok": 29,
+          "success_rate": 0.9667,
+          "total_cost": 55.0,
+          "cost_per_url": 1.8333,
+          "cost_per_success": 1.8966,
+          "attempts_per_url": 1.0333,
+          "climb_rate": 0.0333,
+          "rung_mix": {
+            "plain": 29,
+            "chrome": 1
+          },
+          "outcome_mix": {
+            "ok_thin": 1,
+            "ok": 28,
+            "empty_render": 1
+          }
+        },
+        "medium": {
+          "urls": 50,
+          "ok": 39,
+          "success_rate": 0.78,
+          "total_cost": 354.0,
+          "cost_per_url": 7.08,
+          "cost_per_success": 9.0769,
+          "attempts_per_url": 1.3,
+          "climb_rate": 0.34,
+          "rung_mix": {
+            "plain": 31,
+            "chrome": 12,
+            "impersonate": 5
+          },
+          "outcome_mix": {
+            "ok": 39,
+            "robots_denied": 2,
+            "challenge": 4,
+            "captcha": 2,
+            "empty_render": 1,
+            "network": 2
+          }
+        },
+        "gov": {
+          "urls": 30,
+          "ok": 21,
+          "success_rate": 0.7,
+          "total_cost": 280.2,
+          "cost_per_url": 9.34,
+          "cost_per_success": 13.3429,
+          "attempts_per_url": 1.3333,
+          "climb_rate": 0.3333,
+          "rung_mix": {
+            "plain": 19,
+            "chrome": 10
+          },
+          "outcome_mix": {
+            "ok": 21,
+            "network": 2,
+            "challenge": 5,
+            "robots_denied": 1,
+            "captcha": 1
+          }
+        },
+        "hard": {
+          "urls": 50,
+          "ok": 16,
+          "success_rate": 0.32,
+          "total_cost": 597.0,
+          "cost_per_url": 11.94,
+          "cost_per_success": 37.3125,
+          "attempts_per_url": 1.36,
+          "climb_rate": 0.46,
+          "rung_mix": {
+            "chrome": 22,
+            "plain": 18,
+            "impersonate": 1
+          },
+          "outcome_mix": {
+            "challenge": 15,
+            "ok": 15,
+            "captcha": 2,
+            "rate_limited": 3,
+            "unknown": 1,
+            "empty_render": 1,
+            "ok_thin": 1,
+            "forbidden": 3,
+            "robots_denied": 9
+          }
+        }
+      }
+    }
+  ]
+}

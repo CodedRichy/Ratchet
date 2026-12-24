@@ -1,0 +1,17 @@
+Ratchet
+Copyright (c) 2026 CodedRichy. Licensed under the MIT License (see LICENSE).
+
+This product includes software developed by UncleCode (https://x.com/unclecode)
+as part of the Crawl4AI project (https://github.com/unclecode/crawl4ai).
+
+  Component: ratchet/vendor_patterns.py
+  Source:    crawl4ai/antibot_detector.py, Crawl4AI 0.9.6
+             (the _TIER1_PATTERNS and _TIER2_PATTERNS lists, and the
+             script/style stripping applied to large pages)
+  License:   Apache License, Version 2.0
+             https://www.apache.org/licenses/LICENSE-2.0
+
+  The patterns were adapted: each is mapped onto a ratchet Outcome and vendor
+  name, the tier-2 phrases also run on success responses when the page is short
+  and nearly empty of text, and script and style are stripped before any scan
+  of a large page. The changes are described at the top of that file.

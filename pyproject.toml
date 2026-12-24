@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ratchet"
+version = "0.1.0"
+description = "Compounding memory layer for web scraping: remembers what each domain needs, classifies failures, escalates only when required."
+readme = "README.md"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "CodedRichy" }]
+keywords = ["scraping", "crawler", "anti-bot", "playwright", "curl-cffi"]
+dependencies = []
+
+# Rungs are optional on purpose. Ratchet degrades to the rungs you actually
+# installed instead of hard-failing on a missing dependency.
+[project.optional-dependencies]
+rung1 = ["httpx>=0.27"]
+rung2 = ["curl-cffi>=0.7"]
+rung3 = ["patchright>=1.47"]
+rung4 = ["camoufox[geoip]>=0.4"]
+crawl4ai = ["crawl4ai>=0.9.6"]
+all = ["httpx>=0.27", "curl-cffi>=0.7", "patchright>=1.47", "camoufox[geoip]>=0.4"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["ratchet"]
+
+[tool.hatch.build.targets.sdist]
+include = ["ratchet", "tests", "bench", "examples", "docs", "LICENSE", "NOTICE", "README.md", "CHANGELOG.md", "pyproject.toml"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

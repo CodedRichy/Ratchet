@@ -1,0 +1,414 @@
+<title>The Flat Curve</title>
+<style>
+  :root {
+    --ground:#E9ECE6;
+    --surface:#F6F8F3;
+    --surface-2:#DFE4DB;
+    --ink:#171C18;
+    --ink-2:#4E574F;
+    --ink-3:#7C857D;
+    --rule:#C6CDC2;
+    --accent:#0E6551;
+    --accent-soft:#0e65511a;
+    --dead:#9E3D26;
+    --dead-soft:#9e3d2618;
+    --live:#3F6B12;
+    --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --font-body:"Charter","Bitstream Charter","Iowan Old Style",Georgia,serif;
+    --font-mono:ui-monospace,"Cascadia Mono","Consolas","DejaVu Sans Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:#0E1210;
+      --surface:#161B18;
+      --surface-2:#1E2521;
+      --ink:#E4E9E2;
+      --ink-2:#A3AEA5;
+      --ink-3:#7A857C;
+      --rule:#2A332D;
+      --accent:#54C3A4;
+      --accent-soft:#54c3a41f;
+      --dead:#E08363;
+      --dead-soft:#e0836320;
+      --live:#8FC24C;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground:#0E1210;
+    --surface:#161B18;
+    --surface-2:#1E2521;
+    --ink:#E4E9E2;
+    --ink-2:#A3AEA5;
+    --ink-3:#7A857C;
+    --rule:#2A332D;
+    --accent:#54C3A4;
+    --accent-soft:#54c3a41f;
+    --dead:#E08363;
+    --dead-soft:#e0836320;
+    --live:#8FC24C;
+  }
+
+  body {
+    background:var(--ground);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:17px;
+    line-height:1.6;
+    margin:0;
+    padding:clamp(1.5rem,4vw,4rem) clamp(1rem,5vw,2rem) 6rem;
+  }
+  .page { max-width:74ch; margin:0 auto; display:flex; flex-direction:column; gap:2.75rem; }
+  .wide { max-width:none; }
+
+  h1,h2,h3 { font-family:var(--font-display); text-wrap:balance; margin:0; font-weight:600; }
+  h1 { font-size:clamp(2.4rem,6vw,3.6rem); line-height:1.05; letter-spacing:-0.015em; }
+  h2 { font-size:1.55rem; line-height:1.2; }
+  h3 { font-size:1.05rem; }
+  p { margin:0; max-width:66ch; }
+  a { color:var(--accent); }
+
+  .eyebrow {
+    font-family:var(--font-mono); font-size:.72rem; text-transform:uppercase;
+    letter-spacing:.16em; color:var(--ink-3);
+  }
+  .stack { display:flex; flex-direction:column; gap:.9rem; }
+  .stack-tight { display:flex; flex-direction:column; gap:.5rem; }
+
+  header.hero { display:flex; flex-direction:column; gap:1.4rem; }
+  .stamp {
+    align-self:flex-start;
+    font-family:var(--font-mono); font-size:.8rem; letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--dead); background:var(--dead-soft);
+    border:1px solid var(--dead); border-radius:2px;
+    padding:.4rem .7rem;
+  }
+  .lede { font-size:1.2rem; color:var(--ink-2); max-width:60ch; }
+
+  .headline-figures {
+    display:grid; gap:1px; background:var(--rule);
+    border:1px solid var(--rule); border-radius:3px; overflow:hidden;
+    grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));
+  }
+  .fig { background:var(--surface); padding:1.1rem 1.2rem; display:flex; flex-direction:column; gap:.3rem; }
+  .fig .n {
+    font-family:var(--font-display); font-size:2.1rem; line-height:1;
+    font-variant-numeric:tabular-nums;
+  }
+  .fig .n.bad { color:var(--dead); }
+  .fig .k { font-family:var(--font-mono); font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); }
+  .fig .sub { font-size:.86rem; color:var(--ink-2); }
+
+  section { display:flex; flex-direction:column; gap:1rem; }
+  .rule-top { border-top:1px solid var(--rule); padding-top:1.6rem; }
+
+  .panel {
+    background:var(--surface); border:1px solid var(--rule); border-radius:3px;
+    padding:1.25rem; display:flex; flex-direction:column; gap:.9rem;
+  }
+  .chart-scroll { overflow-x:auto; }
+  svg { display:block; min-width:520px; width:100%; height:auto; }
+  .caption { font-size:.88rem; color:var(--ink-2); max-width:64ch; }
+
+  .legend { display:flex; flex-wrap:wrap; gap:1.1rem; font-family:var(--font-mono); font-size:.72rem; letter-spacing:.06em; color:var(--ink-2); }
+  .legend span { display:inline-flex; align-items:center; gap:.45rem; }
+  .swatch { width:16px; height:2px; display:inline-block; }
+  .swatch.dash { background:repeating-linear-gradient(90deg,var(--ink-3) 0 4px,transparent 4px 8px); height:2px; }
+
+  table { border-collapse:collapse; width:100%; font-size:.92rem; }
+  .table-scroll { overflow-x:auto; }
+  th,td { text-align:right; padding:.5rem .7rem; border-bottom:1px solid var(--rule); white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  thead th {
+    font-family:var(--font-mono); font-size:.68rem; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-3); font-weight:400;
+  }
+  td.num { font-variant-numeric:tabular-nums; font-family:var(--font-mono); font-size:.86rem; }
+  tbody tr:last-child td { border-bottom:none; }
+
+  .bars { display:grid; grid-template-columns:auto 1fr auto; gap:.45rem .8rem; align-items:center; }
+  .bars .lab { font-family:var(--font-mono); font-size:.74rem; color:var(--ink-2); white-space:nowrap; }
+  .track { background:var(--surface-2); height:14px; border-radius:1px; }
+  .bar { height:14px; border-radius:1px; }
+  .bar.mem { background:var(--accent); }
+  .bar.ctl { background:var(--ink-3); }
+  .bars .val { font-family:var(--font-mono); font-size:.78rem; font-variant-numeric:tabular-nums; }
+  .cohort-head { font-family:var(--font-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); grid-column:1/-1; padding-top:.6rem; }
+
+  blockquote {
+    margin:0; padding-left:1.1rem; border-left:2px solid var(--accent);
+    color:var(--ink); font-size:1.08rem;
+  }
+  code { font-family:var(--font-mono); font-size:.86em; background:var(--surface-2); padding:.1em .35em; border-radius:2px; }
+  ul { margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:.45rem; max-width:64ch; }
+  footer { border-top:1px solid var(--rule); padding-top:1.2rem; font-size:.84rem; color:var(--ink-3); font-family:var(--font-mono); }
+</style>
+
+<div class="page">
+
+  <header class="hero">
+    <div class="eyebrow">Ratchet &middot; validation run &middot; 14 August 2026</div>
+    <h1>The memory curve did not bend.</h1>
+    <span class="stamp">Thesis not supported</span>
+    <p class="lede">
+      Ratchet was built on one claim: a scraper that remembers which fetch rung
+      worked for a domain gets cheaper every time it comes back. Three passes
+      over 160 public domains, against a stateless control arm, say it doesn't.
+    </p>
+  </header>
+
+  <div class="headline-figures">
+    <div class="fig">
+      <span class="k">Cost per URL, pass 1 &rarr; 3</span>
+      <span class="n bad">+1.0%</span>
+      <span class="sub">Memory arm got slightly <em>more</em> expensive.</span>
+    </div>
+    <div class="fig">
+      <span class="k">Ceiling on any saving</span>
+      <span class="n">1.5%</span>
+      <span class="sub">Total cost memory could ever recover on this corpus.</span>
+    </div>
+    <div class="fig">
+      <span class="k">Cost spent on failures</span>
+      <span class="n bad">80.1%</span>
+      <span class="sub">And memory records none of it.</span>
+    </div>
+  </div>
+
+  <section class="rule-top">
+    <h2>What was measured</h2>
+    <p>
+      Two arms fetched an identical 160-URL set, in the same order, on the same
+      machine, three times. The <strong>memory arm</strong> kept one database
+      across all passes. The <strong>control arm</strong> got a fresh database
+      each pass &mdash; that is, exactly what every other scraper does today.
+      Arms alternated which went first, so network warming hit both equally.
+    </p>
+    <p>
+      Cost is in rung units, the price of the fetch method used:
+      <code>plain 1.0</code>, <code>impersonate 1.2</code>,
+      <code>chrome 25.0</code>, <code>stealth 60.0</code>. Failed climbs count,
+      because those are precisely what memory was supposed to stop paying for.
+    </p>
+  </section>
+
+  <section class="panel">
+    <div class="stack-tight">
+      <h3>Cost per URL across passes</h3>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--accent)"></i> memory arm</span>
+        <span><i class="swatch dash"></i> stateless control</span>
+      </div>
+    </div>
+    <div class="chart-scroll">
+      <svg viewBox="0 0 720 300" role="img" aria-label="Cost per URL stays near 8.1 rung units for both arms across all three passes.">
+        <g stroke="var(--rule)" stroke-width="1">
+          <line x1="70" y1="250" x2="700" y2="250"></line>
+          <line x1="70" y1="180" x2="700" y2="180"></line>
+          <line x1="70" y1="110" x2="700" y2="110"></line>
+          <line x1="70" y1="40"  x2="700" y2="40"></line>
+        </g>
+        <g fill="var(--ink-3)" font-family="ui-monospace,monospace" font-size="12" text-anchor="end">
+          <text x="60" y="254">7.8</text>
+          <text x="60" y="184">8.0</text>
+          <text x="60" y="114">8.2</text>
+          <text x="60" y="44">8.4</text>
+        </g>
+        <g fill="var(--ink-3)" font-family="ui-monospace,monospace" font-size="12" text-anchor="middle">
+          <text x="120" y="276">pass 1</text>
+          <text x="380" y="276">pass 2</text>
+          <text x="640" y="276">pass 3</text>
+        </g>
+
+        <polyline points="120,169.0 380,111.8 640,166.4" fill="none"
+                  stroke="var(--ink-3)" stroke-width="2" stroke-dasharray="5 5"></polyline>
+        <polyline points="120,113.9 380,138.0 640,142.4" fill="none"
+                  stroke="var(--accent)" stroke-width="2.5"></polyline>
+
+        <g fill="var(--ink-3)">
+          <circle cx="120" cy="169.0" r="4"></circle>
+          <circle cx="380" cy="111.8" r="4"></circle>
+          <circle cx="640" cy="166.4" r="4"></circle>
+        </g>
+        <g fill="var(--accent)">
+          <circle cx="120" cy="113.9" r="4.5"></circle>
+          <circle cx="380" cy="138.0" r="4.5"></circle>
+          <circle cx="640" cy="142.4" r="6"></circle>
+        </g>
+
+        <g font-family="ui-monospace,monospace" font-size="12" fill="var(--ink-2)" text-anchor="middle">
+          <text x="120" y="103">8.189</text>
+          <text x="380" y="128">8.120</text>
+          <text x="640" y="130">8.108</text>
+        </g>
+      </svg>
+    </div>
+    <p class="caption">
+      The y-axis spans 7.8&ndash;8.4 rung units. On a zero-based axis these two
+      lines are indistinguishable. Total movement over three passes is smaller
+      than the gap between the arms on any single pass.
+    </p>
+  </section>
+
+  <section class="rule-top">
+    <h2>Why it cannot work, arithmetically</h2>
+    <p>
+      Of 160 URLs, 147 domains were reached and 104 got a remembered rung.
+      Ninety-two of those sit at rung 1 &mdash; plain HTTP, the bottom of the
+      ladder, where there is nothing to save. Only 12 domains remembered a rung
+      above 1. Forty-three never succeeded at all, so memory learned nothing
+      about them.
+    </p>
+    <blockquote>
+      Twelve domains &times; the cost skipped by starting one rung higher =
+      19.2 rung units, spread over 160 URLs. Maximum possible saving: 1.5%.
+      Measured: +1.0% the wrong way.
+    </blockquote>
+    <p>
+      This is a structural ceiling, not measurement noise. Running more passes,
+      or a friendlier corpus, moves the number without changing the shape.
+    </p>
+  </section>
+
+  <section class="panel">
+    <div class="stack-tight">
+      <h3>The wall-clock result, and why it was a mirage</h3>
+      <p class="caption">
+        Seconds per URL <em>did</em> fall 28.4% for the memory arm against
+        10.8% for the control. That looked like a win until the same numbers
+        were split by whether memory could act at all.
+      </p>
+    </div>
+    <div class="chart-scroll">
+      <svg viewBox="0 0 720 300" role="img" aria-label="Seconds per URL falls for both arms; memory falls faster.">
+        <g stroke="var(--rule)" stroke-width="1">
+          <line x1="70" y1="250" x2="700" y2="250"></line>
+          <line x1="70" y1="197" x2="700" y2="197"></line>
+          <line x1="70" y1="145" x2="700" y2="145"></line>
+          <line x1="70" y1="92"  x2="700" y2="92"></line>
+          <line x1="70" y1="40"  x2="700" y2="40"></line>
+        </g>
+        <g fill="var(--ink-3)" font-family="ui-monospace,monospace" font-size="12" text-anchor="end">
+          <text x="60" y="254">2.5s</text>
+          <text x="60" y="201">3.0s</text>
+          <text x="60" y="149">3.5s</text>
+          <text x="60" y="96">4.0s</text>
+          <text x="60" y="44">4.5s</text>
+        </g>
+        <g fill="var(--ink-3)" font-family="ui-monospace,monospace" font-size="12" text-anchor="middle">
+          <text x="120" y="276">pass 1</text>
+          <text x="380" y="276">pass 2</text>
+          <text x="640" y="276">pass 3</text>
+        </g>
+        <polyline points="120,147.2 380,190.8 640,186.5" fill="none"
+                  stroke="var(--ink-3)" stroke-width="2" stroke-dasharray="5 5"></polyline>
+        <polyline points="120,88.0 380,130.8 640,214.0" fill="none"
+                  stroke="var(--accent)" stroke-width="2.5"></polyline>
+        <g fill="var(--ink-3)">
+          <circle cx="120" cy="147.2" r="4"></circle>
+          <circle cx="380" cy="190.8" r="4"></circle>
+          <circle cx="640" cy="186.5" r="4"></circle>
+        </g>
+        <g fill="var(--accent)">
+          <circle cx="120" cy="88.0" r="4.5"></circle>
+          <circle cx="380" cy="130.8" r="4.5"></circle>
+          <circle cx="640" cy="214.0" r="6"></circle>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="stack-tight">
+      <h3>The falsification test</h3>
+      <p class="caption">
+        Split the corpus into URLs where memory has something to act on
+        (a remembered rung above 1) and a placebo cohort where it provably does
+        not. A real effect appears only in the treated group. Drop in seconds
+        per URL, pass 1 &rarr; 3:
+      </p>
+    </div>
+    <div class="bars">
+      <div class="cohort-head">Treated &mdash; memory can act &nbsp;(n = 14)</div>
+      <span class="lab">memory</span>
+      <div class="track"><div class="bar mem" style="width:92.5%"></div></div>
+      <span class="val">&minus;37.0%</span>
+      <span class="lab">control</span>
+      <div class="track"><div class="bar ctl" style="width:8%"></div></div>
+      <span class="val">&minus;3.2%</span>
+
+      <div class="cohort-head">Placebo &mdash; memory is inert &nbsp;(n = 146)</div>
+      <span class="lab">memory</span>
+      <div class="track"><div class="bar mem" style="width:68.3%"></div></div>
+      <span class="val">&minus;27.3%</span>
+      <span class="lab">control</span>
+      <div class="track"><div class="bar ctl" style="width:30.3%"></div></div>
+      <span class="val">&minus;12.1%</span>
+    </div>
+    <p class="caption">
+      Memory "improved" by 27.3% on 146 URLs it cannot influence. That is DNS,
+      TLS session reuse and OS cache warming, not learning. Differences in
+      differences leaves 18.66 percentage points of real effect &mdash; on 8.75%
+      of the corpus. Corpus-wide, <strong>1.63%</strong>, which independently
+      reproduces the 1.5% arithmetic ceiling above.
+    </p>
+  </section>
+
+  <section class="rule-top">
+    <h2>Where the money actually goes</h2>
+    <p>
+      The run cost 1,310 rung units. <strong>1,049 of them &mdash; 80.1%, and
+      58% of wall-clock &mdash; were spent on URLs that failed.</strong> Forty-one
+      of 47 Chrome fetches, at 25 units each, ended in a challenge, a CAPTCHA or
+      an empty render. Ratchet's memory writes a rung only on success, so every
+      one of those expensive failures is forgotten and paid for again next pass.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Tier</th><th>URLs</th><th>Cost / URL</th><th>Success</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>easy</td><td class="num">30</td><td class="num">2.63</td><td class="num">96.7%</td></tr>
+          <tr><td>medium</td><td class="num">50</td><td class="num">6.90</td><td class="num">80.0%</td></tr>
+          <tr><td>government</td><td class="num">30</td><td class="num">9.27</td><td class="num">70.0%</td></tr>
+          <tr><td>hard</td><td class="num">50</td><td class="num">11.90</td><td class="num">32.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">
+      Pass 3, memory arm. Cost tracks failure, not difficulty of success: the
+      hard tier is expensive because it climbs to a browser and loses.
+    </p>
+  </section>
+
+  <section class="rule-top">
+    <h2>The verdict</h2>
+    <p>
+      Remembering <em>which rung worked</em> is not a product. It saves 1.5% at
+      absolute best on a realistic corpus, and the measured result was worse
+      than that. Nothing in the design rescues it &mdash; the ceiling is set by
+      how few domains ever need more than plain HTTP.
+    </p>
+    <p>
+      The same data names the replacement. The expensive thing is
+      <strong>failure</strong>, and failure is exactly what the memory layer
+      throws away. A domain that lost the whole ladder twice should have its
+      ceiling capped, not be re-climbed to a 25-unit browser on every pass.
+      That is where 80% of the cost lives.
+    </p>
+    <ul>
+      <li>Record outcome and rung on failure, not only on success.</li>
+      <li>Cap a domain's ceiling after repeated total-ladder losses.</li>
+      <li>Re-run this same experiment against that change. If the flat line
+        stays flat, the layer is dead too, and it should be said as plainly.</li>
+    </ul>
+  </section>
+
+  <footer>
+    160 public domains &middot; 3 passes &middot; 2 arms &middot; 960 fetches &middot;
+    robots.txt honoured &middot; min interval 1.5s per domain &middot;
+    raw rows in bench/results/rows.jsonl
+  </footer>
+
+</div>

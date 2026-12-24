@@ -1,0 +1,297 @@
+<title>Discovery, Not Rescue</title>
+<style>
+  :root {
+    --ground:#E9ECE6;
+    --surface:#F6F8F3;
+    --surface-2:#DFE4DB;
+    --ink:#171C18;
+    --ink-2:#4E574F;
+    --ink-3:#7C857D;
+    --rule:#C6CDC2;
+    --accent:#2F6A1E;
+    --accent-soft:#2f6a1e1a;
+    --dead:#9E3D26;
+    --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --font-body:"Charter","Bitstream Charter","Iowan Old Style",Georgia,serif;
+    --font-mono:ui-monospace,"Cascadia Mono","Consolas","DejaVu Sans Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:#0E1210; --surface:#161B18; --surface-2:#1E2521;
+      --ink:#E4E9E2; --ink-2:#A3AEA5; --ink-3:#7A857C; --rule:#2A332D;
+      --accent:#8FC24C; --accent-soft:#8fc24c1f; --dead:#E08363;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground:#0E1210; --surface:#161B18; --surface-2:#1E2521;
+    --ink:#E4E9E2; --ink-2:#A3AEA5; --ink-3:#7A857C; --rule:#2A332D;
+    --accent:#8FC24C; --accent-soft:#8fc24c1f; --dead:#E08363;
+  }
+
+  body {
+    background:var(--ground); color:var(--ink);
+    font-family:var(--font-body); font-size:17px; line-height:1.6;
+    margin:0; padding:clamp(1.5rem,4vw,4rem) clamp(1rem,5vw,2rem) 6rem;
+  }
+  .page { max-width:74ch; margin:0 auto; display:flex; flex-direction:column; gap:2.75rem; }
+
+  h1,h2,h3 { font-family:var(--font-display); text-wrap:balance; margin:0; font-weight:600; }
+  h1 { font-size:clamp(2.4rem,6vw,3.6rem); line-height:1.05; letter-spacing:-0.015em; }
+  h2 { font-size:1.55rem; line-height:1.2; }
+  h3 { font-size:1.05rem; }
+  p { margin:0; max-width:66ch; }
+
+  .eyebrow { font-family:var(--font-mono); font-size:.72rem; text-transform:uppercase;
+    letter-spacing:.16em; color:var(--ink-3); }
+  .stack-tight { display:flex; flex-direction:column; gap:.5rem; }
+
+  header.hero { display:flex; flex-direction:column; gap:1.4rem; }
+  .stamp { align-self:flex-start; font-family:var(--font-mono); font-size:.8rem;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--accent);
+    background:var(--accent-soft); border:1px solid var(--accent);
+    border-radius:2px; padding:.4rem .7rem; }
+  .lede { font-size:1.2rem; color:var(--ink-2); max-width:60ch; }
+
+  .headline-figures { display:grid; gap:1px; background:var(--rule);
+    border:1px solid var(--rule); border-radius:3px; overflow:hidden;
+    grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); }
+  .fig { background:var(--surface); padding:1.1rem 1.2rem; display:flex;
+    flex-direction:column; gap:.3rem; }
+  .fig .n { font-family:var(--font-display); font-size:2.1rem; line-height:1;
+    font-variant-numeric:tabular-nums; }
+  .fig .n.good { color:var(--accent); }
+  .fig .k { font-family:var(--font-mono); font-size:.68rem; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--ink-3); }
+  .fig .sub { font-size:.86rem; color:var(--ink-2); }
+
+  section { display:flex; flex-direction:column; gap:1rem; }
+  .rule-top { border-top:1px solid var(--rule); padding-top:1.6rem; }
+
+  .panel { background:var(--surface); border:1px solid var(--rule); border-radius:3px;
+    padding:1.25rem; display:flex; flex-direction:column; gap:.9rem; }
+  .chart-scroll { overflow-x:auto; }
+  svg { display:block; min-width:520px; width:100%; height:auto; }
+  .caption { font-size:.88rem; color:var(--ink-2); max-width:64ch; }
+
+  .legend { display:flex; flex-wrap:wrap; gap:1.1rem; font-family:var(--font-mono);
+    font-size:.72rem; letter-spacing:.06em; color:var(--ink-2); }
+  .legend span { display:inline-flex; align-items:center; gap:.45rem; }
+  .swatch { width:16px; height:2px; display:inline-block; }
+  .swatch.dash { background:repeating-linear-gradient(90deg,var(--ink-3) 0 4px,transparent 4px 8px); }
+
+  table { border-collapse:collapse; width:100%; font-size:.92rem; }
+  .table-scroll { overflow-x:auto; }
+  th,td { text-align:right; padding:.5rem .7rem; border-bottom:1px solid var(--rule); white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  thead th { font-family:var(--font-mono); font-size:.68rem; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-3); font-weight:400; }
+  td.num { font-variant-numeric:tabular-nums; font-family:var(--font-mono); font-size:.86rem; }
+  tbody tr:last-child td { border-bottom:none; }
+  td.good { color:var(--accent); }
+
+  blockquote { margin:0; padding-left:1.1rem; border-left:2px solid var(--accent);
+    color:var(--ink); font-size:1.08rem; }
+  code { font-family:var(--font-mono); font-size:.86em; background:var(--surface-2);
+    padding:.1em .35em; border-radius:2px; }
+  ul { margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:.45rem; max-width:64ch; }
+  footer { border-top:1px solid var(--rule); padding-top:1.2rem; font-size:.84rem;
+    color:var(--ink-3); font-family:var(--font-mono); }
+</style>
+<div class="page">
+
+  <header class="hero">
+    <div class="eyebrow">Ratchet &middot; rung 0 sources &middot; 16 August 2026</div>
+    <h1>Sixty percent published a door. Two of them opened.</h1>
+    <span class="stamp" style="color:var(--dead);border-color:var(--dead);background:transparent">
+      Not supported &mdash; 2 of 43 capped domains</span>
+    <p class="lede">
+      A survey said 26 of the 43 domains that beat the entire fetch ladder
+      publish an alternative channel &mdash; a sitemap, a feed, an API. Fetching
+      them instead of counting them leaves two. The cap stands.
+    </p>
+  </header>
+
+  <div class="headline-figures">
+    <div class="fig">
+      <span class="k">Claims that were documents</span>
+      <span class="n">12<span style="font-size:1rem;color:var(--ink-3)"> / 26</span></span>
+      <span class="sub">A <code>Sitemap:</code> line is a claim. 13 channels were blocked outright.</span>
+    </div>
+    <div class="fig">
+      <span class="k">Delivered content</span>
+      <span class="n" style="color:var(--dead)">2</span>
+      <span class="sub">techcrunch.com (RSS) and canada.ca (sitemap &rarr; page).</span>
+    </div>
+    <div class="fig">
+      <span class="k">Of all capped domains</span>
+      <span class="n" style="color:var(--dead)">4.7%</span>
+      <span class="sub">2 of 43. Rung 0 does not rescue a blocked domain.</span>
+    </div>
+  </div>
+
+  <section class="rule-top">
+    <h2>The question, stated so it can fail</h2>
+    <p>
+      Failure memory works by giving up: after two whole-ladder losses a domain
+      is capped, and ratchet stops buying browsers for it. The obvious objection
+      is that giving up is premature &mdash; that the site publishes what you
+      wanted through a front door nobody knocked on. Sitemaps, RSS, JSON-LD and
+      OpenAPI have been standard for two decades, and essentially no scraper
+      checks for them first.
+    </p>
+    <p>
+      A 160-domain survey found 26 of the 43 capped domains advertising
+      something. Taken at face value that number would have rewritten the
+      verdict: three fifths of the hopeless cases, reachable for free. It was
+      wrong in two specific ways, and both had to be measured rather than
+      argued.
+    </p>
+    <ul>
+      <li>
+        <strong>A robots.txt <code>Sitemap:</code> line is a claim, not a
+        document.</strong> Nothing had fetched it. A site can advertise a
+        sitemap it will not serve you, and thirteen of them did exactly that.
+      </li>
+      <li>
+        <strong>A sitemap yields URLs, not content.</strong> If the pages it
+        lists are the same pages the ladder just lost, it saved discovery and
+        nothing else. Counting sitemaps as &ldquo;reachable&rdquo; would have
+        merged a discovery win with a content win to make one flattering number.
+      </li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <div class="stack-tight">
+      <h3>What survives each honest step</h3>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--accent);height:10px;width:10px"></i> survives</span>
+        <span><i class="swatch" style="background:var(--dead);height:10px;width:10px"></i> lost at this step</span>
+      </div>
+    </div>
+    <div class="chart-scroll">
+      <svg viewBox="0 0 720 330" role="img" aria-label="Funnel: 43 capped domains, 26 advertise a channel, 12 serve a real document, 2 deliver content.">
+        <g font-family="ui-monospace,monospace" font-size="12">
+          <!-- Each stage nests inside the one above: the red remainder is
+               exactly what the previous stage's green bar lost. -->
+          <g>
+            <rect x="215" y="30" width="480" height="38" fill="var(--accent)" opacity="0.20"></rect>
+            <text x="203" y="54" text-anchor="end" fill="var(--ink-2)">capped domains</text>
+            <text x="229" y="54" fill="var(--ink)" font-size="15">43</text>
+          </g>
+          <g>
+            <rect x="215" y="98" width="290" height="38" fill="var(--accent)" opacity="0.34"></rect>
+            <rect x="505" y="98" width="190" height="38" fill="var(--dead)" opacity="0.16"></rect>
+            <text x="203" y="122" text-anchor="end" fill="var(--ink-2)">advertise a channel</text>
+            <text x="229" y="122" fill="var(--ink)" font-size="15">26</text>
+            <text x="519" y="122" fill="var(--ink-3)" font-size="11">17 publish nothing</text>
+          </g>
+          <g>
+            <rect x="215" y="166" width="134" height="38" fill="var(--accent)" opacity="0.50"></rect>
+            <rect x="349" y="166" width="156" height="38" fill="var(--dead)" opacity="0.16"></rect>
+            <text x="203" y="190" text-anchor="end" fill="var(--ink-2)">channel actually served</text>
+            <text x="229" y="190" fill="var(--ink)" font-size="15">12</text>
+            <text x="363" y="190" fill="var(--ink-3)" font-size="11">14 blocked or bogus</text>
+          </g>
+          <g>
+            <rect x="215" y="234" width="22" height="38" fill="var(--accent)"></rect>
+            <rect x="237" y="234" width="112" height="38" fill="var(--dead)" opacity="0.16"></rect>
+            <text x="203" y="258" text-anchor="end" fill="var(--ink-2)">delivered content</text>
+            <text x="245" y="258" fill="var(--ink)" font-size="15">2</text>
+            <text x="363" y="258" fill="var(--ink-3)" font-size="11">10 gave URLs whose pages still lost</text>
+          </g>
+          <line x1="215" y1="20" x2="215" y2="290" stroke="var(--rule)"></line>
+          <text x="215" y="312" fill="var(--ink-3)" font-size="11">every step below the first was measured by fetching, not by parsing a claim</text>
+        </g>
+      </svg>
+    </div>
+    <p class="caption">
+      Each channel was fetched at rung 1 &mdash; plain <code>httpx</code>, no
+      browser, robots obeyed, 1.5&thinsp;s between requests. A sitemap index was
+      followed one level down, so that stopping at the index could not
+      under-report the channel the way trusting robots.txt over-reported it.
+    </p>
+  </section>
+
+  <section class="rule-top">
+    <h2>Where the 26 went</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Outcome at rung 1</th><th>Domains</th><th>Counts as</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Channel blocked outright</td><td class="num">13</td><td>nothing</td></tr>
+          <tr><td>Served, but the listed page still lost</td><td class="num">7</td><td>discovery only</td></tr>
+          <tr><td>Served, index exposed no page URLs</td><td class="num">3</td><td>discovery only</td></tr>
+          <tr><td>Returned 200 with the wrong document</td><td class="num">1</td><td>nothing</td></tr>
+          <tr><td>Content channel &mdash; the feed <em>is</em> the content</td><td class="num good">1</td><td>a real win</td></tr>
+          <tr><td>Sitemap whose sampled page also served</td><td class="num good">1</td><td>a real win</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">
+      One of the thirteen blocked was <code>RobotsDenied</code> rather than a
+      defence &mdash; target.com forbids its own sitemap to this agent. That is
+      a refusal, and it is honoured, not routed around.
+    </p>
+  </section>
+
+  <section class="rule-top">
+    <h2>Verdict</h2>
+    <blockquote>
+      Published-source discovery does not rescue a blocked domain. Two of
+      forty-three is not a mechanism; it is a rounding error with two names.
+      The failure-memory cap was not premature, and rung 0's value has to be
+      argued somewhere other than here.
+    </blockquote>
+    <p>
+      The result is unsurprising in hindsight, which is exactly why it needed
+      measuring. A site that spends money on a bot defence is not going to
+      leave the same content on an unauthenticated XML endpoint. The sitemaps
+      that <em>did</em> serve are served precisely because they contain no
+      content &mdash; they are addressed at search engines, and the pages they
+      address are still behind the wall. Walmart, eBay, Booking, Sephora,
+      StubHub and Autotrader each handed over a clean list of URLs and then
+      refused every one of them.
+    </p>
+    <p>Two secondary findings survive, and neither is a rescue:</p>
+    <ul>
+      <li>
+        <strong>The cap is not discarding live domains.</strong> Across the
+        benchmark, exactly one of the 43 capped domains ever returned a page
+        (target.com, 1 of 6), and a cap only forms after two consecutive
+        whole-ladder losses, with any success clearing the streak. Every tenth
+        run ignores the cap, so a site that drops its defences is found again.
+      </li>
+      <li>
+        <strong>Rung 0 keeps its cheaper justification.</strong> Discovery is
+        genuinely free on the twelve domains whose channels served, and the
+        HTTP cache is untouched by this result. What dies is the narrower
+        claim that publishing an alternative channel makes a blocked domain
+        obtainable.
+      </li>
+    </ul>
+  </section>
+
+  <section class="rule-top">
+    <h2>What this does not say</h2>
+    <p>
+      Only the capped domains were verified by fetching. The 117 uncapped
+      domains in the survey &mdash; 36 feeds and 6 APIs among them &mdash; are
+      still counted from claims, and on the evidence here roughly half of any
+      such count evaporates on contact. Nothing on this page should be read as
+      a measurement of how often the open web publishes usable feeds. It
+      measures one thing: whether the sites that beat ratchet's ladder had left
+      a door open. They had not.
+    </p>
+  </section>
+
+  <footer>
+    method: bench/sources_survey.py, bench/verify_alternatives.py &middot;
+    corpus: the same 160 domains as the failure-memory run &middot;
+    rung ceiling 1, robots obeyed, min interval 1.5&thinsp;s &middot;
+    raw: bench/results/sources.json, bench/results/alternatives.json
+  </footer>
+
+</div>

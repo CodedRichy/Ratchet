@@ -1,0 +1,34 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ratchet local state
+*.ratchet.db
+*.ratchet.db-journal
+*.ratchet.db-wal
+*.ratchet.db-shm
+.ratchet/
+parsers/generated/
+bench/results/
+bench/pilot/
+
+# benchmark databases are derived; rows.jsonl + report.json are the reproducible parts
+bench/results*/*.db
+bench/results*/*.db-wal
+bench/results*/*.db-shm
+
+# docs site: build output and its own venv
+site/
+.venv-docs/
+
+.coverage
+.venv-docs/
+site/

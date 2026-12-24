@@ -1,0 +1,1602 @@
+[
+  {
+    "domain": "example.com",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "books.toscrape.com",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "quotes.toscrape.com",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "scrapethissite.com",
+    "capped": true,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "httpbin.org",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "webscraper.io",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://webscraper.io/sitemap.xml"
+  },
+  {
+    "domain": "iana.org",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "rfc-editor.org",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 2,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.rfc-editor.org/rfcrss.xml"
+  },
+  {
+    "domain": "gnu.org",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://planet.gnu.org/rss20.xml"
+  },
+  {
+    "domain": "kernel.org",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 2,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.kernel.org/feeds/all.atom.xml"
+  },
+  {
+    "domain": "python.org",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 5,
+    "apis": 0,
+    "jsonld": 1,
+    "any": true,
+    "best": "https://peps.python.org/peps.rss"
+  },
+  {
+    "domain": "docs.python.org",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://docs.python.org/sitemap.xml"
+  },
+  {
+    "domain": "peps.python.org",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://peps.python.org/peps.rss"
+  },
+  {
+    "domain": "pypi.org",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 2,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://pypi.org/rss/updates.xml"
+  },
+  {
+    "domain": "sqlite.org",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "curl.se",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://github.com/curl/curl/releases.atom"
+  },
+  {
+    "domain": "nginx.org",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "http://nginx.org/sitemap.xml"
+  },
+  {
+    "domain": "httpd.apache.org",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "postgresql.org",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.postgresql.org/sitemap.xml"
+  },
+  {
+    "domain": "redis.io",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 3,
+    "any": true,
+    "best": "https://redis.io/sitemap.xml"
+  },
+  {
+    "domain": "debian.org",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 4,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.debian.org/News/news"
+  },
+  {
+    "domain": "ubuntu.com",
+    "capped": false,
+    "sitemaps": 11,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 1,
+    "any": true,
+    "best": "https://ubuntu.com/sitemap.xml"
+  },
+  {
+    "domain": "archlinux.org",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 2,
+    "apis": 1,
+    "jsonld": 1,
+    "any": true,
+    "best": "https://archlinux.org/api/openapi.json"
+  },
+  {
+    "domain": "freebsd.org",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 1,
+    "any": true,
+    "best": "https://www.freebsd.org/sitemap.xml"
+  },
+  {
+    "domain": "golang.org",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "rust-lang.org",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "nodejs.org",
+    "capped": false,
+    "sitemaps": 2,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://nodejs.org/en/feed/blog.xml"
+  },
+  {
+    "domain": "developer.mozilla.org",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://developer.mozilla.org/en-US/blog/rss.xml"
+  },
+  {
+    "domain": "w3.org",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "whatwg.org",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "news.ycombinator.com",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://news.ycombinator.com/rss"
+  },
+  {
+    "domain": "lobste.rs",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://lobste.rs/sitemap.xml.gz"
+  },
+  {
+    "domain": "slashdot.org",
+    "capped": false,
+    "sitemaps": 28,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://rss.slashdot.org/Slashdot/slashdotMain"
+  },
+  {
+    "domain": "arstechnica.com",
+    "capped": true,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "theverge.com",
+    "capped": false,
+    "sitemaps": 2,
+    "feeds": 1,
+    "apis": 1,
+    "jsonld": 2,
+    "any": true,
+    "best": "https://www.theverge.com/swagger.json"
+  },
+  {
+    "domain": "techcrunch.com",
+    "capped": true,
+    "sitemaps": 2,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 1,
+    "any": true,
+    "best": "https://techcrunch.com/feed/"
+  },
+  {
+    "domain": "wired.com",
+    "capped": false,
+    "sitemaps": 7,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 3,
+    "any": true,
+    "best": "https://www.wired.com/feed/rss"
+  },
+  {
+    "domain": "bbc.co.uk",
+    "capped": false,
+    "sitemaps": 13,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 1,
+    "any": true,
+    "best": "https://feeds.bbci.co.uk/news/rss.xml"
+  },
+  {
+    "domain": "theguardian.com",
+    "capped": false,
+    "sitemaps": 2,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.theguardian.com/international/rss"
+  },
+  {
+    "domain": "apnews.com",
+    "capped": true,
+    "sitemaps": 5,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 2,
+    "any": true,
+    "best": "https://apnews.com/index.rss"
+  },
+  {
+    "domain": "reuters.com",
+    "capped": false,
+    "sitemaps": 11,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.reuters.com/arc/outboundfeeds/sitemap-index/?outputType=xml"
+  },
+  {
+    "domain": "npr.org",
+    "capped": false,
+    "sitemaps": 4,
+    "feeds": 6,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://feeds.npr.org/1002/rss.xml"
+  },
+  {
+    "domain": "aljazeera.com",
+    "capped": false,
+    "sitemaps": 5,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 3,
+    "any": true,
+    "best": "https://www.aljazeera.com/xml/rss/all.xml"
+  },
+  {
+    "domain": "dw.com",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.dw.com/sitemap.xml"
+  },
+  {
+    "domain": "thehindu.com",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.thehindu.com/feeder/default.rss"
+  },
+  {
+    "domain": "indianexpress.com",
+    "capped": false,
+    "sitemaps": 11,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 5,
+    "any": true,
+    "best": "https://indianexpress.com/news-sitemap.xml"
+  },
+  {
+    "domain": "livemint.com",
+    "capped": false,
+    "sitemaps": 7,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 4,
+    "any": true,
+    "best": "https://www.livemint.com/sitemap/yesterday.xml"
+  },
+  {
+    "domain": "business-standard.com",
+    "capped": false,
+    "sitemaps": 3,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 4,
+    "any": true,
+    "best": "https://www.business-standard.com/sitemap/sitemap-index.xml"
+  },
+  {
+    "domain": "economictimes.indiatimes.com",
+    "capped": false,
+    "sitemaps": 6,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 9,
+    "any": true,
+    "best": "https://economictimes.indiatimes.com/companylisting.cms"
+  },
+  {
+    "domain": "ndtv.com",
+    "capped": false,
+    "sitemaps": 5,
+    "feeds": 2,
+    "apis": 0,
+    "jsonld": 4,
+    "any": true,
+    "best": "https://feeds.feedburner.com/NDTV-LatestNews"
+  },
+  {
+    "domain": "github.com",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "gitlab.com",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 1,
+    "any": true,
+    "best": "https://gitlab.com/releases.xml"
+  },
+  {
+    "domain": "stackoverflow.com",
+    "capped": true,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "superuser.com",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "arxiv.org",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "nature.com",
+    "capped": false,
+    "sitemaps": 4,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.nature.com/nature.rss"
+  },
+  {
+    "domain": "science.org",
+    "capped": true,
+    "sitemaps": 2,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.science.org/sitemap_index.xml"
+  },
+  {
+    "domain": "pubmed.ncbi.nlm.nih.gov",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "scholar.archive.org",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "archive.org",
+    "capped": true,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://archive.org/sitemap/sitemap.xml"
+  },
+  {
+    "domain": "en.wikipedia.org",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "commons.wikimedia.org",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "wikidata.org",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "openlibrary.org",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://openlibrary.org/static/sitemaps/siteindex.xml.gz"
+  },
+  {
+    "domain": "gutenberg.org",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "stackexchange.com",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "dev.to",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://dev.to/feed"
+  },
+  {
+    "domain": "hackaday.com",
+    "capped": false,
+    "sitemaps": 4,
+    "feeds": 3,
+    "apis": 1,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://hackaday.com/wp-json/wp/v2/pages/136915"
+  },
+  {
+    "domain": "phoronix.com",
+    "capped": true,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "lwn.net",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://lwn.net/headlines/rss"
+  },
+  {
+    "domain": "zdnet.com",
+    "capped": false,
+    "sitemaps": 6,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 2,
+    "any": true,
+    "best": "https://www.zdnet.com/sitemaps/news.xml"
+  },
+  {
+    "domain": "engadget.com",
+    "capped": false,
+    "sitemaps": 2,
+    "feeds": 2,
+    "apis": 0,
+    "jsonld": 1,
+    "any": true,
+    "best": "https://www.engadget.com/category/news/feed/"
+  },
+  {
+    "domain": "gizmodo.com",
+    "capped": false,
+    "sitemaps": 3,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 1,
+    "any": true,
+    "best": "https://gizmodo.com/feed"
+  },
+  {
+    "domain": "mashable.com",
+    "capped": false,
+    "sitemaps": 3,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 4,
+    "any": true,
+    "best": "https://mashable.com/feeds/rss/all"
+  },
+  {
+    "domain": "cnet.com",
+    "capped": false,
+    "sitemaps": 15,
+    "feeds": 2,
+    "apis": 1,
+    "jsonld": 1,
+    "any": true,
+    "best": "https://www.cnet.com/wp-json/wp/v2/pages/3570360"
+  },
+  {
+    "domain": "tomshardware.com",
+    "capped": false,
+    "sitemaps": 4,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 4,
+    "any": true,
+    "best": "https://www.tomshardware.com/feeds.xml"
+  },
+  {
+    "domain": "anandtech.com",
+    "capped": true,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "semiengineering.com",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 4,
+    "apis": 1,
+    "jsonld": 1,
+    "any": true,
+    "best": "https://semiengineering.com/wp-json/wp/v2/pages/1798"
+  },
+  {
+    "domain": "spectrum.ieee.org",
+    "capped": false,
+    "sitemaps": 2,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 2,
+    "any": true,
+    "best": "https://spectrum.ieee.org/feeds/feed.rss"
+  },
+  {
+    "domain": "newscientist.com",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "gov.uk",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.gov.uk/sitemap.xml"
+  },
+  {
+    "domain": "usa.gov",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 2,
+    "any": true,
+    "best": "https://www.usa.gov/sitemap.xml"
+  },
+  {
+    "domain": "canada.ca",
+    "capped": true,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.canada.ca/sitemap.xml"
+  },
+  {
+    "domain": "australia.gov.au",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "europa.eu",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "india.gov.in",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.india.gov.in/sitemap.xml"
+  },
+  {
+    "domain": "morth.gov.in",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "mca.gov.in",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "rbi.org.in",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.rbi.org.in/sitemap.xml"
+  },
+  {
+    "domain": "sebi.gov.in",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.sebi.gov.in/sitemap.xml"
+  },
+  {
+    "domain": "pib.gov.in",
+    "capped": true,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "data.gov.in",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "who.int",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 3,
+    "any": true,
+    "best": "http://www.who.int/sitemaps/sitemapindex.xml"
+  },
+  {
+    "domain": "un.org",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "worldbank.org",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 1,
+    "any": true,
+    "best": "https://www.worldbank.org/sitemap.xml"
+  },
+  {
+    "domain": "imf.org",
+    "capped": true,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.imf.org/sitemap.xml"
+  },
+  {
+    "domain": "oecd.org",
+    "capped": true,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.oecd.org/sitemap.xml"
+  },
+  {
+    "domain": "nasa.gov",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 2,
+    "apis": 1,
+    "jsonld": 1,
+    "any": true,
+    "best": "https://www.nasa.gov/wp-json/wp/v2/pages/128943"
+  },
+  {
+    "domain": "noaa.gov",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.noaa.gov/rss.xml"
+  },
+  {
+    "domain": "nist.gov",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 1,
+    "any": true,
+    "best": "https://www.nist.gov/sitemap.xml"
+  },
+  {
+    "domain": "cdc.gov",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.cdc.gov/wcms-auto-sitemap-index.xml"
+  },
+  {
+    "domain": "nih.gov",
+    "capped": true,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "epa.gov",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.epa.gov/sitemap.xml"
+  },
+  {
+    "domain": "federalregister.gov",
+    "capped": true,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.federalregister.gov/sitemaps/sitemap.xml.gz"
+  },
+  {
+    "domain": "congress.gov",
+    "capped": true,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.congress.gov/sitemap/index.xml"
+  },
+  {
+    "domain": "bls.gov",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 1,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.bls.gov/feed/bls_latest.rss"
+  },
+  {
+    "domain": "census.gov",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.census.gov/sitemapindex/sitemap.xml"
+  },
+  {
+    "domain": "eur-lex.europa.eu",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "legislation.gov.uk",
+    "capped": true,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "ecb.europa.eu",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.ecb.europa.eu/sitemap.xml"
+  },
+  {
+    "domain": "amazon.com",
+    "capped": true,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "walmart.com",
+    "capped": true,
+    "sitemaps": 34,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 2,
+    "any": true,
+    "best": "https://www.walmart.com/sitemap_category.xml"
+  },
+  {
+    "domain": "target.com",
+    "capped": true,
+    "sitemaps": 6,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 1,
+    "any": true,
+    "best": "https://www.target.com/sitemap_keywords-index.xml.gz"
+  },
+  {
+    "domain": "bestbuy.com",
+    "capped": false,
+    "sitemaps": 11,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://sitemaps.bestbuy.com/sitemaps_discover_learn.xml"
+  },
+  {
+    "domain": "homedepot.com",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 2,
+    "any": true,
+    "best": "https://www.homedepot.com/sitemap/main.xml"
+  },
+  {
+    "domain": "lowes.com",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 2,
+    "any": true,
+    "best": "https://www.lowes.com/sitemap.xml"
+  },
+  {
+    "domain": "costco.com",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.costco.com/sitemap_lw_index.xml"
+  },
+  {
+    "domain": "ebay.com",
+    "capped": true,
+    "sitemaps": 7,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.ebay.com/lst/AUCTION-0-index.xml"
+  },
+  {
+    "domain": "etsy.com",
+    "capped": true,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "wayfair.com",
+    "capped": true,
+    "sitemaps": 6,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 1,
+    "any": true,
+    "best": "https://www.wayfair.com/seo-category-index.xml"
+  },
+  {
+    "domain": "zillow.com",
+    "capped": false,
+    "sitemaps": 15,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://mortgageapi.zillow.com/sitemap.xml"
+  },
+  {
+    "domain": "redfin.com",
+    "capped": true,
+    "sitemaps": 57,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.redfin.com/newest_listings.xml"
+  },
+  {
+    "domain": "realtor.com",
+    "capped": true,
+    "sitemaps": 10,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.realtor.com/mortgage/sitemap/mortgagesitemap.xml"
+  },
+  {
+    "domain": "booking.com",
+    "capped": true,
+    "sitemaps": 355,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.booking.com/sitembk-airport-index.xml"
+  },
+  {
+    "domain": "expedia.com",
+    "capped": true,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "tripadvisor.com",
+    "capped": true,
+    "sitemaps": 8,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.tripadvisor.com/sitemap/2/en_US/sitemap_en_US_index.xml"
+  },
+  {
+    "domain": "airbnb.com",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "kayak.com",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 3,
+    "any": true,
+    "best": "https://www.kayak.com/sitemap.xml"
+  },
+  {
+    "domain": "indeed.com",
+    "capped": true,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "glassdoor.com",
+    "capped": true,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "linkedin.com",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "reddit.com",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "x.com",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://x.com/sitemap.xml"
+  },
+  {
+    "domain": "instagram.com",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "tiktok.com",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "pinterest.com",
+    "capped": false,
+    "sitemaps": 51,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.pinterest.com/v3_sitemaps/qem_klp_vlm_vase_medium_www.pinterest.com.xml"
+  },
+  {
+    "domain": "quora.com",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "medium.com",
+    "capped": true,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://medium.com/sitemap/sitemap.xml"
+  },
+  {
+    "domain": "crunchbase.com",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.crunchbase.com/www-sitemaps/sitemap-index.xml"
+  },
+  {
+    "domain": "g2.com",
+    "capped": true,
+    "sitemaps": 3,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.g2.com/sitemaps/sitemap_index.xml.gz"
+  },
+  {
+    "domain": "trustpilot.com",
+    "capped": false,
+    "sitemaps": 3,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://sitemaps.trustpilot.com/index_en-us.xml"
+  },
+  {
+    "domain": "yelp.com",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "nike.com",
+    "capped": false,
+    "sitemaps": 7,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 2,
+    "any": true,
+    "best": "https://www.nike.com/sitemap-us-help.xml"
+  },
+  {
+    "domain": "adidas.com",
+    "capped": true,
+    "sitemaps": 9,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.adidas.com/bh/ar/sitemap"
+  },
+  {
+    "domain": "zara.com",
+    "capped": true,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.zara.com/sitemaps/sitemap-index.xml.gz"
+  },
+  {
+    "domain": "www2.hm.com",
+    "capped": true,
+    "sitemaps": 48,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www2.hm.com/bg_bg.sitemap.xml"
+  },
+  {
+    "domain": "ikea.com",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 1,
+    "any": true,
+    "best": "https://www.ikea.com/sitemaps/sitemap.xml"
+  },
+  {
+    "domain": "sephora.com",
+    "capped": true,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 3,
+    "any": true,
+    "best": "https://www.sephora.com/sitemap.xml"
+  },
+  {
+    "domain": "macys.com",
+    "capped": false,
+    "sitemaps": 2,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.macys.com/dyn_img/sitemap/mcom_sitemapindex.xml"
+  },
+  {
+    "domain": "nordstrom.com",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.nordstrom.com/sitemap.xml"
+  },
+  {
+    "domain": "ticketmaster.com",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 2,
+    "any": true,
+    "best": "https://www.ticketmaster.com/sitemap_index.xml"
+  },
+  {
+    "domain": "stubhub.com",
+    "capped": true,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 2,
+    "any": true,
+    "best": "https://www.stubhub.com/new-sitemap/us/sitemap-US-en-index.xml"
+  },
+  {
+    "domain": "doordash.com",
+    "capped": true,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "ubereats.com",
+    "capped": true,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "instacart.com",
+    "capped": false,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "chewy.com",
+    "capped": false,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 1,
+    "any": true,
+    "best": "https://www.chewy.com/app/sitemap/behijkmoqrrtttvvy-sitemap_index.xml"
+  },
+  {
+    "domain": "carvana.com",
+    "capped": true,
+    "sitemaps": 2,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.carvana.com/buy/sitemap.xml"
+  },
+  {
+    "domain": "cars.com",
+    "capped": true,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  },
+  {
+    "domain": "autotrader.com",
+    "capped": true,
+    "sitemaps": 1,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": true,
+    "best": "https://www.autotrader.com/sitemap.xml"
+  },
+  {
+    "domain": "upwork.com",
+    "capped": true,
+    "sitemaps": 0,
+    "feeds": 0,
+    "apis": 0,
+    "jsonld": 0,
+    "any": false,
+    "best": null
+  }
+]

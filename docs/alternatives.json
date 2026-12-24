@@ -1,0 +1,262 @@
+[
+ {
+  "domain": "techcrunch.com",
+  "channel": "https://techcrunch.com/feed/",
+  "kind": "feed",
+  "channel_ok": true,
+  "channel_status": 200,
+  "page_tested": null,
+  "page_ok": null,
+  "note": "content channel: the document is the content"
+ },
+ {
+  "domain": "apnews.com",
+  "channel": "https://apnews.com/index.rss",
+  "kind": "feed",
+  "channel_ok": false,
+  "channel_status": null,
+  "page_tested": null,
+  "page_ok": null,
+  "note": "channel blocked: LadderError"
+ },
+ {
+  "domain": "science.org",
+  "channel": "https://www.science.org/sitemap_index.xml",
+  "kind": "sitemap",
+  "channel_ok": false,
+  "channel_status": null,
+  "page_tested": null,
+  "page_ok": null,
+  "note": "channel blocked: LadderError"
+ },
+ {
+  "domain": "archive.org",
+  "channel": "https://archive.org/sitemap/sitemap.xml",
+  "kind": "sitemap",
+  "channel_ok": true,
+  "channel_status": 200,
+  "page_tested": null,
+  "page_ok": null,
+  "note": "no page URLs reachable through the index"
+ },
+ {
+  "domain": "canada.ca",
+  "channel": "https://www.canada.ca/sitemap.xml",
+  "kind": "sitemap",
+  "channel_ok": true,
+  "channel_status": 200,
+  "page_tested": "https://www.canada.ca/en/impact-plus-chairs.html",
+  "page_ok": true,
+  "note": "page served at rung plain"
+ },
+ {
+  "domain": "imf.org",
+  "channel": "https://www.imf.org/sitemap.xml",
+  "kind": "sitemap",
+  "channel_ok": false,
+  "channel_status": null,
+  "page_tested": null,
+  "page_ok": null,
+  "note": "channel blocked: LadderError"
+ },
+ {
+  "domain": "oecd.org",
+  "channel": "https://www.oecd.org/sitemap.xml",
+  "kind": "sitemap",
+  "channel_ok": false,
+  "channel_status": null,
+  "page_tested": null,
+  "page_ok": null,
+  "note": "channel blocked: LadderError"
+ },
+ {
+  "domain": "federalregister.gov",
+  "channel": "https://www.federalregister.gov/sitemaps/sitemap.xml.gz",
+  "kind": "sitemap",
+  "channel_ok": false,
+  "channel_status": null,
+  "page_tested": null,
+  "page_ok": null,
+  "note": "channel blocked: LadderError"
+ },
+ {
+  "domain": "congress.gov",
+  "channel": "https://www.congress.gov/sitemap/index.xml",
+  "kind": "sitemap",
+  "channel_ok": false,
+  "channel_status": null,
+  "page_tested": null,
+  "page_ok": null,
+  "note": "channel blocked: LadderError"
+ },
+ {
+  "domain": "walmart.com",
+  "channel": "https://www.walmart.com/sitemap_category.xml",
+  "kind": "sitemap",
+  "channel_ok": true,
+  "channel_status": 200,
+  "page_tested": "https://www.walmart.com/cp/16-value-meals/7325246",
+  "page_ok": false,
+  "note": "page blocked: LadderError"
+ },
+ {
+  "domain": "target.com",
+  "channel": "https://www.target.com/sitemap_keywords-index.xml.gz",
+  "kind": "sitemap",
+  "channel_ok": false,
+  "channel_status": null,
+  "page_tested": null,
+  "page_ok": null,
+  "note": "channel blocked: RobotsDenied"
+ },
+ {
+  "domain": "ebay.com",
+  "channel": "https://www.ebay.com/lst/AUCTION-0-index.xml",
+  "kind": "sitemap",
+  "channel_ok": true,
+  "channel_status": 200,
+  "page_tested": null,
+  "page_ok": null,
+  "note": "no page URLs reachable through the index"
+ },
+ {
+  "domain": "wayfair.com",
+  "channel": "https://www.wayfair.com/seo-category-index.xml",
+  "kind": "sitemap",
+  "channel_ok": true,
+  "channel_status": 200,
+  "page_tested": "https://www.wayfair.com/facilities-maintenance/cat/patio-and-space-heaters-c1876131.html",
+  "page_ok": false,
+  "note": "page blocked: LadderError"
+ },
+ {
+  "domain": "redfin.com",
+  "channel": "https://www.redfin.com/newest_listings.xml",
+  "kind": "sitemap",
+  "channel_ok": false,
+  "channel_status": null,
+  "page_tested": null,
+  "page_ok": null,
+  "note": "channel blocked: LadderError"
+ },
+ {
+  "domain": "realtor.com",
+  "channel": "https://www.realtor.com/mortgage/sitemap/mortgagesitemap.xml",
+  "kind": "sitemap",
+  "channel_ok": false,
+  "channel_status": null,
+  "page_tested": null,
+  "page_ok": null,
+  "note": "channel blocked: LadderError"
+ },
+ {
+  "domain": "booking.com",
+  "channel": "https://www.booking.com/sitembk-airport-index.xml",
+  "kind": "sitemap",
+  "channel_ok": true,
+  "channel_status": 200,
+  "page_tested": null,
+  "page_ok": null,
+  "note": "no page URLs reachable through the index"
+ },
+ {
+  "domain": "tripadvisor.com",
+  "channel": "https://www.tripadvisor.com/sitemap/2/en_US/sitemap_en_US_index.xml",
+  "kind": "sitemap",
+  "channel_ok": false,
+  "channel_status": null,
+  "page_tested": null,
+  "page_ok": null,
+  "note": "channel blocked: LadderError"
+ },
+ {
+  "domain": "medium.com",
+  "channel": "https://medium.com/sitemap/sitemap.xml",
+  "kind": "sitemap",
+  "channel_ok": true,
+  "channel_status": 200,
+  "page_tested": "https://medium.com/the-story-well/synthetic-drugs-and-vaping-a-growing-threat-to-the-youth-and-mental-well-being-078a4ac36659",
+  "page_ok": false,
+  "note": "page blocked: LadderError"
+ },
+ {
+  "domain": "g2.com",
+  "channel": "https://www.g2.com/sitemaps/sitemap_index.xml.gz",
+  "kind": "sitemap",
+  "channel_ok": false,
+  "channel_status": null,
+  "page_tested": null,
+  "page_ok": null,
+  "note": "channel blocked: LadderError"
+ },
+ {
+  "domain": "adidas.com",
+  "channel": "https://www.adidas.com/bh/ar/sitemap",
+  "kind": "sitemap",
+  "channel_ok": false,
+  "channel_status": null,
+  "page_tested": null,
+  "page_ok": null,
+  "note": "channel blocked: LadderError"
+ },
+ {
+  "domain": "zara.com",
+  "channel": "https://www.zara.com/sitemaps/sitemap-index.xml.gz",
+  "kind": "sitemap",
+  "channel_ok": false,
+  "channel_status": 200,
+  "page_tested": null,
+  "page_ok": null,
+  "note": "200 but not the document it claims to be"
+ },
+ {
+  "domain": "www2.hm.com",
+  "channel": "https://www2.hm.com/bg_bg.sitemap.xml",
+  "kind": "sitemap",
+  "channel_ok": true,
+  "channel_status": 200,
+  "page_tested": "https://www2.hm.com/bg_bg/productpage.html",
+  "page_ok": false,
+  "note": "page blocked: LadderError"
+ },
+ {
+  "domain": "sephora.com",
+  "channel": "https://www.sephora.com/sitemap.xml",
+  "kind": "sitemap",
+  "channel_ok": true,
+  "channel_status": 200,
+  "page_tested": "https://www.sephora.com/brand/gucci",
+  "page_ok": false,
+  "note": "page blocked: LadderError"
+ },
+ {
+  "domain": "stubhub.com",
+  "channel": "https://www.stubhub.com/new-sitemap/us/sitemap-US-en-index.xml",
+  "kind": "sitemap",
+  "channel_ok": true,
+  "channel_status": 200,
+  "page_tested": "https://www.stubhub.com/upcoming-tickets/category/138277161",
+  "page_ok": false,
+  "note": "page blocked: LadderError"
+ },
+ {
+  "domain": "carvana.com",
+  "channel": "https://www.carvana.com/buy/sitemap.xml",
+  "kind": "sitemap",
+  "channel_ok": false,
+  "channel_status": null,
+  "page_tested": null,
+  "page_ok": null,
+  "note": "channel blocked: LadderError"
+ },
+ {
+  "domain": "autotrader.com",
+  "channel": "https://www.autotrader.com/sitemap.xml",
+  "kind": "sitemap",
+  "channel_ok": true,
+  "channel_status": 200,
+  "page_tested": "https://www.autotrader.com/",
+  "page_ok": false,
+  "note": "page blocked: LadderError"
+ }
+]
