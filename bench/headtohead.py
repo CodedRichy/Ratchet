@@ -167,8 +167,14 @@ class NaiveArm(Arm):
         return delivered, cost, note
 
 
-def urls_from(path: Path, limit: int, tier: str | None = None) -> list[str]:
-    """Seed URLs, one per host.
+def urls_from(path: Path, limit: int, tier: str | None = None,
+              per_host: int = 1) -> list[str]:
+    """Seed URLs, up to `per_host` per host (default one).
+
+    `limit` caps the number of distinct hosts. A deep corpus holds several
+    real pages per host; raising `per_host` measures all of them, but pages on
+    one host share its defences, so report per-host results next to per-URL
+    ones.
 
     `tier` filters the benchmark urlset's own difficulty label. The first run
     of this harness took the first 24 hosts, which are almost all `easy` -- so
@@ -192,18 +198,18 @@ def urls_from(path: Path, limit: int, tier: str | None = None) -> list[str]:
     if tier:
         raw = [i for i in raw
                if isinstance(i, (list, tuple)) and len(i) > 1 and i[0] == tier]
-    out, seen = [], set()
+    out, per = [], {}
     for item in raw:
         u = as_url(item)
         if not u:
             continue
         host = u.split("/")[2]
-        if host in seen:
+        if host not in per and len(per) >= limit:
             continue
-        seen.add(host)
+        if per.get(host, 0) >= per_host:
+            continue
+        per[host] = per.get(host, 0) + 1
         out.append(u)
-        if len(out) >= limit:
-            break
     return out
 
 
@@ -240,12 +246,14 @@ def main() -> int:
     ap.add_argument("--hosts", type=int, default=20)
     ap.add_argument("--tier", default=None,
                     help="easy | medium | hard | gov (urlset difficulty label)")
+    ap.add_argument("--per-host", type=int, default=1,
+                    help="URLs kept per host (default 1)")
     ap.add_argument("--passes", type=int, default=3)
     ap.add_argument("--interval", type=float, default=1.0)
     ap.add_argument("--out", default=str(RESULTS / "headtohead.json"))
     args = ap.parse_args()
 
-    urls = urls_from(Path(args.urlset), args.hosts, args.tier)
+    urls = urls_from(Path(args.urlset), args.hosts, args.tier, args.per_host)
     workroot = RESULTS / "headtohead-work"
     if workroot.exists():
         shutil.rmtree(workroot, ignore_errors=True)

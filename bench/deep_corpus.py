@@ -36,6 +36,7 @@ pairs -- so every bench in this repo can consume it unchanged.
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import sys
@@ -143,10 +144,10 @@ def candidates_from_sitemap(fetch: Fetcher, body: str,
         xml = fetch.get(sm)
         if not xml:
             continue
-        locs = _LOC.findall(xml)
+        locs = [html.unescape(u) for u in _LOC.findall(xml)]
         if locs and locs[0].endswith(".xml") and "<sitemapindex" in xml.lower():
             child = fetch.get(locs[0])
-            locs = _LOC.findall(child) if child else []
+            locs = [html.unescape(u) for u in _LOC.findall(child)] if child else []
         out.extend(u for u in locs if interesting(u, host))
         if len(out) >= want * 8:
             break
