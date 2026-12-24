@@ -5,7 +5,7 @@
 <p align="center">
     <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow.svg"></a>
     <img alt="Python 3.10+" src="https://img.shields.io/badge/python-%3E%3D3.10-blue.svg">
-    <img alt="437 tests passing" src="https://img.shields.io/badge/tests-437%20passing-brightgreen.svg">
+    <img alt="tests" src="https://github.com/CodedRichy/Ratchet/actions/workflows/tests.yml/badge.svg">
     <img alt="Status: alpha" src="https://img.shields.io/badge/status-alpha-orange.svg">
 </p>
 
