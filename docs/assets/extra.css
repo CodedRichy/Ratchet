@@ -1,0 +1,466 @@
+/* ratchet docs theme, layered over MkDocs Material.
+ *
+ * Palette: lichen paper and moss ink, with rust kept for things that died.
+ * It continues the colours of the hand-built verdict pages in this folder, so
+ * a reader moving from a page here to failure-memory-verdict.html does not
+ * feel they changed sites.
+ *
+ * The one risk: a sawtooth rule. Ratchet teeth rise slowly and drop sheer,
+ * so the rule can only be read one way, like a pawl that only lets the gear
+ * turn forward. It sits under the header, under every h2, and down the edge of
+ * the hero. Memory that only ever moves one direction is the product.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap");
+
+:root {
+  --rt-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --rt-tooth-w: 14px;
+  --rt-tooth-h: 7px;
+
+  /* type scale, major third, fluid between phone and desktop */
+  --rt-step-0: clamp(1.02rem, 0.98rem + 0.2vw, 1.12rem);
+  --rt-step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+  --rt-step-2: clamp(1.45rem, 1.25rem + 0.9vw, 1.95rem);
+  --rt-step-3: clamp(1.9rem, 1.5rem + 1.9vw, 3rem);
+  --rt-step-4: clamp(2.2rem, 1.4rem + 3.6vw, 4.1rem);
+}
+
+/* ---------- light: lichen paper ---------- */
+[data-md-color-scheme="default"],
+[data-md-color-scheme="default"][data-md-color-primary] {
+  --rt-ground: oklch(0.965 0.012 130);
+  --rt-surface: oklch(0.985 0.008 130);
+  --rt-sunk: oklch(0.925 0.016 135);
+  --rt-ink: oklch(0.23 0.022 150);
+  --rt-ink-2: oklch(0.42 0.02 150);
+  --rt-rule: oklch(0.84 0.02 135);
+  --rt-accent: oklch(0.47 0.12 140);
+  --rt-accent-ink: oklch(0.985 0.01 130);
+  --rt-accent-soft: oklch(0.47 0.12 140 / 0.1);
+  --rt-dead: oklch(0.5 0.14 38);
+  --rt-dead-soft: oklch(0.5 0.14 38 / 0.1);
+
+  --md-default-bg-color: var(--rt-ground);
+  --md-default-fg-color: var(--rt-ink);
+  --md-default-fg-color--light: var(--rt-ink-2);
+  --md-default-fg-color--lighter: oklch(0.42 0.02 150 / 0.55);
+  --md-default-fg-color--lightest: oklch(0.42 0.02 150 / 0.14);
+  --md-primary-fg-color: oklch(0.3 0.045 150);
+  --md-primary-fg-color--light: oklch(0.38 0.05 150);
+  --md-primary-fg-color--dark: oklch(0.24 0.04 150);
+  --md-primary-bg-color: oklch(0.96 0.015 130);
+  --md-accent-fg-color: var(--rt-accent);
+  --md-typeset-a-color: var(--rt-accent);
+  --md-code-bg-color: var(--rt-sunk);
+  --md-code-fg-color: var(--rt-ink);
+  --md-footer-bg-color: oklch(0.24 0.035 150);
+  --md-footer-bg-color--dark: oklch(0.2 0.03 150);
+}
+
+/* ---------- dark: wet slate and lit moss ---------- */
+[data-md-color-scheme="slate"],
+[data-md-color-scheme="slate"][data-md-color-primary] {
+  --rt-ground: oklch(0.18 0.012 155);
+  --rt-surface: oklch(0.215 0.014 155);
+  --rt-sunk: oklch(0.235 0.016 155);
+  --rt-ink: oklch(0.92 0.012 130);
+  --rt-ink-2: oklch(0.76 0.015 135);
+  --rt-rule: oklch(0.32 0.018 150);
+  --rt-accent: oklch(0.8 0.14 128);
+  --rt-accent-ink: oklch(0.18 0.02 150);
+  --rt-accent-soft: oklch(0.8 0.14 128 / 0.12);
+  --rt-dead: oklch(0.74 0.13 40);
+  --rt-dead-soft: oklch(0.74 0.13 40 / 0.13);
+
+  --md-hue: 150;
+  --md-default-bg-color: var(--rt-ground);
+  --md-default-fg-color: var(--rt-ink);
+  --md-default-fg-color--light: var(--rt-ink-2);
+  --md-default-fg-color--lighter: oklch(0.76 0.015 135 / 0.6);
+  --md-default-fg-color--lightest: oklch(0.76 0.015 135 / 0.14);
+  --md-primary-fg-color: oklch(0.26 0.03 150);
+  --md-primary-fg-color--light: oklch(0.28 0.025 155);
+  --md-primary-fg-color--dark: oklch(0.16 0.015 155);
+  --md-primary-bg-color: var(--rt-ink);
+  --md-accent-fg-color: var(--rt-accent);
+  --md-typeset-a-color: var(--rt-accent);
+  --md-code-bg-color: var(--rt-sunk);
+  --md-code-fg-color: var(--rt-ink);
+  --md-footer-bg-color: oklch(0.15 0.012 155);
+  --md-footer-bg-color--dark: oklch(0.13 0.01 155);
+}
+
+/* ---------- the sawtooth ---------- */
+/* One tile is a right triangle: rises left to right, drops sheer at the right. */
+.md-header::after,
+.md-typeset h2::after,
+.rt-hero::before {
+  content: "";
+  display: block;
+  background-image: linear-gradient(
+    to top right,
+    var(--rt-tooth, var(--rt-accent)) 49.5%,
+    transparent 50.5%
+  );
+  background-size: var(--rt-tooth-w) var(--rt-tooth-h);
+  background-repeat: repeat-x;
+  background-position: left bottom;
+}
+
+.md-header {
+  box-shadow: none;
+}
+.md-header::after {
+  --rt-tooth: var(--md-primary-fg-color);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: var(--rt-tooth-h);
+  pointer-events: none;
+}
+.md-tabs + .md-main,
+.md-header + .md-container .md-main {
+  padding-top: var(--rt-tooth-h);
+}
+
+/* ---------- type ---------- */
+.md-typeset {
+  font-size: var(--rt-step-0);
+  line-height: 1.62;
+  font-optical-sizing: auto;
+}
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-header__title,
+.md-nav,
+.md-tabs,
+.md-search__input,
+.md-typeset .md-button,
+.md-typeset table:not([class]) th {
+  font-family: var(--rt-display);
+}
+.md-typeset h1 {
+  font-size: var(--rt-step-3);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--rt-ink);
+  margin-bottom: 0.6em;
+}
+.md-typeset h2 {
+  font-size: var(--rt-step-2);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+}
+.md-typeset h2::after {
+  --rt-tooth: var(--rt-rule);
+  height: var(--rt-tooth-h);
+  margin-top: 0.35em;
+  width: min(100%, 22rem);
+}
+.md-typeset h3 {
+  font-size: var(--rt-step-1);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.md-typeset p,
+.md-typeset ul,
+.md-typeset ol {
+  max-width: 70ch;
+}
+.md-typeset code,
+.md-typeset pre {
+  font-size: 0.86em;
+}
+.md-typeset strong {
+  font-weight: 650;
+}
+.md-typeset a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in oklch, var(--rt-accent) 45%, transparent);
+}
+.md-typeset a:hover {
+  text-decoration-color: currentColor;
+}
+.md-typeset .headerlink,
+.md-typeset .md-button,
+.md-nav a,
+.md-footer a {
+  text-decoration: none;
+}
+
+/* tables read as ledgers: tabular figures, hairlines, no zebra */
+.md-typeset table:not([class]) {
+  font-size: 0.86em;
+  border: 1px solid var(--rt-rule);
+  border-radius: 2px;
+  box-shadow: none;
+  font-variant-numeric: tabular-nums;
+}
+.md-typeset table:not([class]) th {
+  background: var(--rt-sunk);
+  font-weight: 600;
+  font-size: 0.82em;
+  letter-spacing: 0.02em;
+}
+.md-typeset table:not([class]) td,
+.md-typeset table:not([class]) th {
+  border-top: 1px solid var(--rt-rule);
+}
+.md-typeset table:not([class]) tbody tr:hover {
+  background: var(--rt-accent-soft);
+  box-shadow: none;
+}
+
+.md-typeset .md-button {
+  border-radius: 2px;
+  font-weight: 600;
+  border-width: 1.5px;
+  color: var(--rt-ink);
+  border-color: var(--rt-ink);
+}
+.md-typeset .md-button--primary {
+  background: var(--rt-accent);
+  border-color: var(--rt-accent);
+  color: var(--rt-accent-ink);
+}
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus {
+  background: var(--rt-ink);
+  border-color: var(--rt-ink);
+  color: var(--rt-ground);
+}
+
+/* ---------- home: hero ---------- */
+.rt-hero {
+  position: relative;
+  padding: clamp(1.2rem, 3vw, 2.4rem) 0 clamp(1.4rem, 3vw, 2.2rem)
+    clamp(1.2rem, 3vw, 2.4rem);
+  margin-bottom: 1.5rem;
+}
+/* the teeth run down the left edge, rising toward the content */
+.rt-hero::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--rt-tooth-h);
+  background-image: linear-gradient(
+    to bottom right,
+    var(--rt-accent) 49.5%,
+    transparent 50.5%
+  );
+  background-size: var(--rt-tooth-h) var(--rt-tooth-w);
+  background-repeat: repeat-y;
+}
+.md-typeset .rt-hero h1 {
+  font-size: var(--rt-step-4);
+  max-width: 17ch;
+  margin: 0.15em 0 0.45em;
+}
+.md-typeset .rt-hero .headerlink {
+  display: none;
+}
+.md-typeset .rt-hero > p.rt-lede {
+  font-size: var(--rt-step-1);
+  line-height: 1.45;
+  color: var(--rt-ink-2);
+  max-width: 52ch;
+}
+.md-typeset .rt-kicker {
+  font-family: var(--rt-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rt-accent);
+  margin: 0;
+}
+.md-typeset .rt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.2rem 0 1.4rem;
+}
+.md-typeset .rt-chips span {
+  font-family: var(--md-code-font-family);
+  font-size: 0.72rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--rt-rule);
+  border-radius: 2px;
+  color: var(--rt-ink-2);
+  background: var(--rt-surface);
+}
+.md-typeset .rt-hero .md-button {
+  margin: 0 0.4rem 0.5rem 0;
+  font-size: 0.82rem;
+  padding: 0.55em 1.3em;
+}
+.md-header__source,
+.md-source {
+  font-family: var(--rt-display);
+}
+
+/* ---------- home: the ledger of two numbers ---------- */
+.md-typeset .rt-ledger {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  border-top: 2px solid var(--rt-ink);
+  margin: 1.5rem 0;
+}
+.md-typeset .rt-entry {
+  padding: 1rem 1.2rem 1.1rem 0;
+  border-bottom: 1px solid var(--rt-rule);
+}
+.md-typeset .rt-entry + .rt-entry {
+  padding-left: 1.2rem;
+  border-left: 1px solid var(--rt-rule);
+}
+@media (max-width: 44em) {
+  .md-typeset .rt-entry + .rt-entry {
+    padding-left: 0;
+    border-left: none;
+  }
+}
+.md-typeset .rt-label {
+  display: block;
+  font-family: var(--rt-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rt-ink-2);
+}
+.md-typeset .rt-figure {
+  display: block;
+  font-family: var(--rt-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 2rem + 4.5vw, 4.8rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--rt-accent);
+  margin: 0.3rem 0 0.6rem;
+}
+.md-typeset .rt-entry p {
+  font-size: 0.94em;
+  margin: 0;
+}
+
+/* ---------- benchmarks: stamps ---------- */
+.md-typeset .rt-stamp {
+  display: inline-block;
+  font-family: var(--rt-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 0.12rem 0.45rem;
+  border: 1.5px solid var(--rt-accent);
+  color: var(--rt-accent);
+  background: var(--rt-accent-soft);
+  border-radius: 2px;
+}
+.md-typeset .rt-stamp--dead {
+  border-color: var(--rt-dead);
+  color: var(--rt-dead);
+  background: var(--rt-dead-soft);
+}
+/* the run list: a ledger, date and stamp in the margin, finding beside it */
+.md-typeset .rt-runs {
+  border-top: 2px solid var(--rt-ink);
+  margin: 1.5rem 0;
+}
+.md-typeset .rt-run {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0 1.4rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--rt-rule);
+}
+.md-typeset .rt-run p {
+  margin: 0;
+}
+.md-typeset .rt-run-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+.md-typeset .rt-date {
+  font-family: var(--md-code-font-family);
+  font-size: 0.8em;
+  color: var(--rt-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.md-typeset .rt-stamp--plain {
+  border-color: var(--rt-rule);
+  color: var(--rt-ink-2);
+  background: transparent;
+}
+@media (max-width: 44em) {
+  .md-typeset .rt-run {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.45rem;
+  }
+  .md-typeset .rt-run-meta {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.6rem;
+  }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Scroll cue for wide tables and code on narrow screens: a shadow shows on
+   whichever edge still has content past it, and disappears at that end.
+   The "local" layers cover the shadow when scrolled fully to that side. */
+.md-typeset__scrollwrap,
+.md-typeset pre > code {
+  background:
+    linear-gradient(to right, var(--rt-ground) 30%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--rt-ground) 30%, transparent) right / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, color-mix(in oklch, var(--rt-ink) 40%, transparent), transparent) left / 1.1rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in oklch, var(--rt-ink) 40%, transparent), transparent) right / 1.1rem 100% no-repeat scroll;
+}
+.md-typeset pre > code {
+  background-color: var(--md-code-bg-color);
+  background-image:
+    linear-gradient(to right, var(--md-code-bg-color) 30%, transparent),
+    linear-gradient(to left, var(--md-code-bg-color) 30%, transparent),
+    radial-gradient(farthest-side at 0 50%, color-mix(in oklch, var(--rt-ink) 40%, transparent), transparent),
+    radial-gradient(farthest-side at 100% 50%, color-mix(in oklch, var(--rt-ink) 40%, transparent), transparent);
+}
+
+/* Admonitions: Material sets them at 0.64rem, far below this site's body
+   type, and the 70ch paragraph cap left the title bar short of the box. */
+.md-typeset .admonition,
+.md-typeset details {
+  font-size: calc(var(--rt-step-0) * 0.92);
+  border-radius: 0;
+}
+.md-typeset .admonition > p,
+.md-typeset .admonition-title {
+  max-width: none;
+}
+.md-typeset .admonition-title {
+  font-family: var(--rt-display);
+  font-weight: 600;
+}

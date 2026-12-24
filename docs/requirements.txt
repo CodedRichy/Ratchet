@@ -1,0 +1,4 @@
+# Website-only dependencies. The library itself has none; see pyproject.toml.
+# Pinned to a major version so a theme release cannot break the build silently.
+mkdocs>=1.6,<2
+mkdocs-material>=9.5,<10

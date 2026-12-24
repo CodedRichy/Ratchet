@@ -1,0 +1,87 @@
+site_name: ratchet
+site_description: A memory layer for web scrapers. It records which domains beat your scraper, so the next run stops paying to lose to them again.
+site_url: https://codedrichy.github.io/Ratchet/
+repo_url: https://github.com/CodedRichy/Ratchet
+repo_name: CodedRichy/Ratchet
+edit_uri: edit/main/docs/
+copyright: MIT licence. Every figure on this site comes from a recorded run in the repository.
+
+docs_dir: docs
+site_dir: site
+
+# requirements.txt lives in docs/ so the site's dependencies sit next to the
+# site, but it is not a page.
+exclude_docs: |
+  requirements.txt
+
+theme:
+  name: material
+  language: en
+  icon:
+    repo: fontawesome/brands/github
+  font:
+    text: Newsreader
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+extra_css:
+  - assets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Concepts: concepts.md
+  - Integrations: integrations.md
+  - Benchmarks:
+      - benchmarks.md
+      - What "best" has to mean: what-best-means.md
+      - "Head-to-head, 24 hosts": headtohead-verdict.md
+      - "Hard tier, homepages": hard-tier-verdict.md
+      - "Hard tier, deep pages": deep-tier-verdict.md
+      - Honest user-agent: honest-ua-verdict.md
+  - Comparison:
+      - comparison.md
+      - Rival source audit: rival-audit.md
+  - Design notes: README-details.md
+  - Roadmap: roadmap.md
+  - Contributing: contributing.md
