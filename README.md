@@ -5,7 +5,7 @@
 <p align="center">
     <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow.svg"></a>
     <img alt="Python 3.10+" src="https://img.shields.io/badge/python-%3E%3D3.10-blue.svg">
-    <img alt="391 tests passing" src="https://img.shields.io/badge/tests-391%20passing-brightgreen.svg">
+    <img alt="437 tests passing" src="https://img.shields.io/badge/tests-437%20passing-brightgreen.svg">
     <img alt="Status: alpha" src="https://img.shields.io/badge/status-alpha-orange.svg">
 </p>
 
@@ -82,7 +82,7 @@ What it does on each call:
 
 - **Failure memory and a cap.** A domain that loses the whole ladder twice in a row is capped at the best rung that ever returned a page. Any success clears the streak. Every 10th run under a cap ignores it and probes. [Concepts](docs/concepts.md#failure-memory-and-the-cap)
 - **Timeouts never cap a host.** A host that only ever times out or resets is never capped. Timeouts, DNS misses, resets and proxy faults are treated as inconclusive: the site refused nothing, so they are kept as history and cost but do not count as a loss.
-- **Block detection on 200 responses.** `classify()` reads the body, not just the status, and returns a typed outcome such as `challenge`, `captcha`, `empty_render`, `rate_limited`, `interstitial` or `ok_thin`, plus the action to take next. A block page served with status 200 is a failure, not a success. [Concepts](docs/concepts.md#typed-outcomes)
+- **Block detection on 200 responses.** `classify()` reads the body as well as the status and returns a typed outcome such as `challenge`, `captcha`, `empty_render`, `rate_limited`, `interstitial` or `ok_thin`, plus the action to take next. A block page served with status 200 counts as a failure. [Concepts](docs/concepts.md#typed-outcomes)
 - **Vendor patterns adapted from Crawl4AI.** The block-page patterns in `ratchet/vendor_patterns.py` are adapted from Crawl4AI 0.9.6 (Apache 2.0). Credit and the list of changes are in [NOTICE](NOTICE).
 - **robots.txt obeyed.** An RFC 9309 matcher runs before every fetch. An unreachable robots.txt is treated as a disallow.
 - **An escalation ladder.** httpx, curl_cffi, Patchright, Camoufox and an optional paid unlocker. All are optional installs, and ratchet uses the rungs you have.

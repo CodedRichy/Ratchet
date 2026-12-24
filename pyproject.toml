@@ -28,9 +28,6 @@ dev = ["pytest>=8.0", "ruff>=0.6"]
 [tool.hatch.build.targets.wheel]
 packages = ["ratchet"]
 
-[tool.hatch.build.targets.sdist]
-include = ["ratchet", "tests", "bench", "examples", "docs", "LICENSE", "NOTICE", "README.md", "CHANGELOG.md", "pyproject.toml"]
-
 [tool.ruff]
 line-length = 100
 target-version = "py310"
