@@ -4,6 +4,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # A library keeps wide >= ranges; only propose a change when a new
+    # release falls outside them. Security fixes still arrive separately.
+    versioning-strategy: increase-if-necessary
     open-pull-requests-limit: 5
   - package-ecosystem: github-actions
     directory: /
