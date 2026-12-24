@@ -1,0 +1,24 @@
+pass 1  example.com                  ok                   rung=plain       cost= 1.0
+pass 1  books.toscrape.com           ok                   rung=plain       cost= 1.0
+pass 1  quotes.toscrape.com          ok                   rung=plain       cost= 1.0
+pass 1  httpbin.org/status/403       failed (HTTP 403)    rung=impersonate cost= 3.2
+pass 1  httpbin.org/status/429       failed (HTTP 429)    rung=plain       cost= 2.0
+pass 1  total cost = 8.2 units
+pass 2  example.com                  ok                   rung=plain       cost= 1.0
+pass 2  books.toscrape.com           ok                   rung=plain       cost= 1.0
+pass 2  quotes.toscrape.com          ok                   rung=plain       cost= 1.0
+pass 2  httpbin.org/status/403       failed (HTTP 403)    rung=plain       cost= 2.0  CAPPED (climb skipped)
+pass 2  httpbin.org/status/429       failed (HTTP 429)    rung=plain       cost= 2.0  CAPPED (climb skipped)
+pass 2  total cost = 7.0 units
+pass 3  example.com                  ok                   rung=plain       cost= 1.0
+pass 3  books.toscrape.com           ok                   rung=plain       cost= 1.0
+pass 3  quotes.toscrape.com          ok                   rung=plain       cost= 1.0
+pass 3  httpbin.org/status/403       failed (HTTP 403)    rung=plain       cost= 2.0  CAPPED (climb skipped)
+pass 3  httpbin.org/status/429       failed (HTTP 429)    rung=plain       cost= 2.0  CAPPED (climb skipped)
+pass 3  total cost = 7.0 units
+pass 4  example.com                  ok                   rung=plain       cost= 1.0
+pass 4  books.toscrape.com           ok                   rung=plain       cost= 1.0
+pass 4  quotes.toscrape.com          ok                   rung=plain       cost= 1.0
+pass 4  httpbin.org/status/403       failed (HTTP 403)    rung=plain       cost= 2.0  CAPPED (climb skipped)
+pass 4  httpbin.org/status/429       failed (HTTP 429)    rung=plain       cost= 2.0  CAPPED (climb skipped)
+pass 4  total cost = 7.0 units

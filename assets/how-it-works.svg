@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" role="img" aria-label="How ratchet decides: a URL goes to per-host memory. If the host is capped, the ladder is pinned to the best rung that ever returned a page for it, rung 1 if none did, and every 10th run under the cap climbs anyway as a probe. Either way the URL is fetched at rung 1 first and climbs only if refused, the page is classified as real or a block page even on HTTP 200, the outcome is recorded per host, and the next run reads that memory.">
+<title>How ratchet works</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#7A857C"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#8FC24C"/></marker>
+<marker id="aho" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#E08363"/></marker></defs>
+<style>.flow{stroke-dasharray:10 8;animation:fl 1.6s linear infinite}@keyframes fl{to{stroke-dashoffset:-18}}@media (prefers-reduced-motion:reduce){.flow{animation:none}}</style>
+<rect width="1280" height="560" rx="16" fill="#0E1210"/>
+<text x="40" y="52" font-family='"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif' font-size="28" font-weight="600" fill="#E4E9E2">How ratchet decides, per host</text>
+<rect x="40" y="230" width="100" height="50" rx="25" fill="#161B18" stroke="#2A332D" stroke-width="2"/>
+<text x="90" y="262" text-anchor="middle" font-family='ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace' font-size="18" fill="#E4E9E2">URL</text>
+<path d="M140,255.0 L176,255.0" fill="none" stroke="#7A857C" stroke-width="2.5" stroke-linejoin="round"  marker-end="url(#ah)"/>
+<rect x="180" y="200" width="200" height="110" rx="10" fill="#161B18" stroke="#8FC24C" stroke-width="2"/>
+<text x="198" y="230" font-family='ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace' font-size="13" letter-spacing="2" fill="#8FC24C">MEMORY</text>
+<text x="198" y="262" font-family='"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif' font-size="20" font-weight="600" fill="#E4E9E2">host capped?</text>
+<text x="198" y="290" font-family='"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif' font-size="17" fill="#A3AEA5">reads the host's record</text>
+<path d="M380,255.0 L416,255.0" fill="none" stroke="#7A857C" stroke-width="2.5" stroke-linejoin="round"  marker-end="url(#ah)"/>
+<text x="398" y="243.0" text-anchor="middle" font-family='ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace' font-size="14" fill="#8FC24C">no</text>
+<rect x="420" y="200" width="250" height="110" rx="10" fill="#161B18" stroke="#2A332D" stroke-width="2"/>
+<text x="438" y="230" font-family='ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace' font-size="13" letter-spacing="2" fill="#8FC24C">FETCH</text>
+<text x="438" y="262" font-family='"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif' font-size="20" font-weight="600" fill="#E4E9E2">rung 1: plain HTTP</text>
+<text x="438" y="290" font-family='"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif' font-size="17" fill="#A3AEA5">climbs only if refused</text>
+<path d="M670,255.0 L706,255.0" fill="none" stroke="#7A857C" stroke-width="2.5" stroke-linejoin="round"  marker-end="url(#ah)"/>
+<rect x="710" y="200" width="270" height="110" rx="10" fill="#161B18" stroke="#2A332D" stroke-width="2"/>
+<text x="728" y="230" font-family='ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace' font-size="13" letter-spacing="2" fill="#8FC24C">CLASSIFY</text>
+<text x="728" y="262" font-family='"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif' font-size="20" font-weight="600" fill="#E4E9E2">real page or block page</text>
+<text x="728" y="290" font-family='"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif' font-size="17" fill="#A3AEA5">judged even on a 200</text>
+<path d="M980,255.0 L1016,255.0" fill="none" stroke="#7A857C" stroke-width="2.5" stroke-linejoin="round"  marker-end="url(#ah)"/>
+<rect x="1020" y="200" width="220" height="110" rx="10" fill="#161B18" stroke="#2A332D" stroke-width="2"/>
+<text x="1038" y="230" font-family='ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace' font-size="13" letter-spacing="2" fill="#8FC24C">RECORD</text>
+<text x="1038" y="262" font-family='"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif' font-size="20" font-weight="600" fill="#E4E9E2">outcome per host</text>
+<text x="1038" y="290" font-family='"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif' font-size="17" fill="#A3AEA5">wins, losses, cost</text>
+<!-- yes branch: a cap pins the ladder's top rung (memory.ceiling_for, ladder.py), it does not skip the fetch -->
+<path d="M280,200 L280,112 L416,112" fill="none" stroke="#8FC24C" stroke-width="2.5" stroke-linejoin="round"  marker-end="url(#ahg)"/>
+<text x="296" y="165" font-family='ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace' font-size="14" fill="#8FC24C">yes</text>
+<rect x="420" y="70" width="500" height="92" rx="10" fill="#161B18" stroke="#E08363" stroke-width="2"/>
+<text x="438" y="96" font-family='ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace' font-size="13" letter-spacing="2" fill="#E08363">PIN</text>
+<text x="438" y="124" font-family='"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif' font-size="20" font-weight="600" fill="#E4E9E2">top rung = best rung that ever worked</text>
+<text x="438" y="150" font-family='"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif' font-size="17" fill="#A3AEA5">rung 1 if none did; every 10th run climbs anyway</text>
+<path d="M545,162 L545,196" fill="none" stroke="#E08363" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#aho)"/>
+<!-- loop -->
+<path class="flow" d="M1130,310 L1130,425 L280,425 L280,314" fill="none" stroke="#8FC24C" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ahg)"/>
+<rect x="640" y="408" width="120" height="34" rx="17" fill="#0E1210"/>
+<text x="700" y="431" text-anchor="middle" font-family='ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace' font-size="16" fill="#8FC24C">next run</text>
+<text x="40" y="492" font-family='"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif' font-size="18" fill="#A3AEA5">A host is capped after two whole-ladder losses in a row. A win anywhere on it resets the count.</text>
+<text x="40" y="520" font-family='"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif' font-size="18" fill="#A3AEA5">Timeouts, DNS misses and resets are inconclusive: the site refused nothing, so they never count as a loss.</text>
+</svg>

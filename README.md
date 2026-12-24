@@ -1,4 +1,9 @@
-<h1 align="center">ratchet</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-wordmark-dark.svg">
+    <img alt="ratchet" src="assets/logo-wordmark-light.svg" width="360">
+  </picture>
+</p>
 
 <p align="center">A memory layer for web scrapers. It remembers which sites beat you, so the next run stops climbing for pages that never arrive.</p>
 
@@ -18,6 +23,8 @@
 Ratchet records which domains beat your scraper. A domain that loses the whole ladder twice in a row gets capped, and the next run skips the browser rungs for it. Crawl4AI and Scrapy keep no cross-run memory of a domain that beat them, read from their source, [with line numbers](docs/rival-audit.md).
 
 Ratchet sits underneath your scraper. It fetches the page, and you hand `r.body` to whatever parser you already use.
+
+<p align="center"><img alt="How ratchet decides, per host: memory check, pin a capped host to its best rung, fetch, classify even on a 200, record" src="assets/how-it-works.svg" width="900"></p>
 
 ## Quickstart
 
@@ -52,6 +59,12 @@ The fields you will use on a `Result`:
 - `r.rung`, `r.cost_units`, `r.spend_usd`: how the page was obtained and what it cost
 
 When `fetch` cannot get a page, it raises `LadderError`. Pass `raise_on_failure=False` to get `None` instead. It raises `RobotsDenied` when robots.txt disallows the URL, even with `raise_on_failure=False`, and `PurposeDenied` when you declared a `purpose` and the site said no to it.
+
+### See it work
+
+`examples/demo_failure_memory.py` fetches the same five URLs four times. Two of them always refuse. After two losses in a row each one is capped, and the 403 host stops climbing to the costlier rung. This is real output from 24 December 2026. The saving here is small because the demo stops at rung 2, below the browser rungs where a cap saves the most.
+
+<p align="center"><img alt="Terminal output of four passes: the two refusing hosts are capped from pass 2 and total cost drops from 8.2 to 7.0 units" src="assets/demo.svg" width="900"></p>
 
 ### Use with Crawl4AI
 
@@ -92,6 +105,8 @@ What it does on each call:
 Read this before any number. 156 of the 160 URLs in the main benchmark corpus are bare homepages. Hard sites serve their homepage to everyone, because the bot defence lives on search, listing and product pages. Most figures in this repository describe an easier population than the one people build scrapers for.
 
 On that homepage corpus, failure memory cut cost per URL by 68% at steady state against a stateless control arm, and the success rate went up with no wins lost. The measured drop was 75.4%. The 68% figure amortises the probe that re-tests a capped domain every tenth run, and it is the one to quote. [Full result and method](docs/failure-memory-verdict.html).
+
+<p align="center"><img alt="Cost per URL over three passes: failure memory falls from 8.03 to 1.98 rung units while the stateless control stays at 8.35" src="assets/results-chart.svg" width="760"></p>
 
 On the hard tier of that corpus, escalation above rung 1 won zero pages. A one-line httpx call delivered the same 7 real pages for 16 units that ratchet spent 218 to get. [What that run showed](docs/hard-tier-verdict.md).
 
