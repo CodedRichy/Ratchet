@@ -43,7 +43,7 @@ Failure memory cut cost per URL by 68% at steady state, against a stateless cont
 <span class="rt-label">16 hard sites, real pages</span>
 <span class="rt-figure">57%</span>
 
-On product, listing and article pages from 16 hard commercial sites, ratchet was 57.0% cheaper per delivered page than its stateless control arm, and delivery went up by 3.2 points. The cap did not cost a page. That run had n=16, one machine and one IP. [The run and its limits](deep-tier-verdict.md)
+On product, listing and article pages from 16 hard commercial sites, ratchet was 57.0% cheaper per delivered page than its stateless control arm, and delivery went up by 3.2 points. The cap did not cost a page. That run had n=16, one machine and one IP. [The run and its limits](deep-tier-verdict.md). A larger rerun on 110 pages from 14 hard sites, on 24 December 2026, did not win: 20.4% cheaper but 2.3 points less delivery, and pass 3 cost more than no memory at all. [That run](deep110-verdict.md).
 </div>
 
 </div>

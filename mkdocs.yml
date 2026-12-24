@@ -78,6 +78,7 @@ nav:
       - "Head-to-head, 24 hosts": headtohead-verdict.md
       - "Hard tier, homepages": hard-tier-verdict.md
       - "Hard tier, deep pages": deep-tier-verdict.md
+      - "110 deep pages, 14 hosts": deep110-verdict.md
       - Honest user-agent: honest-ua-verdict.md
   - Comparison:
       - comparison.md

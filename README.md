@@ -117,7 +117,11 @@ The same 16 hard commercial sites were then measured on real product, listing an
 - A third of what the script reported as success on hard pages was a block page or a soft 404.
 - Against its own stateless control arm, ratchet was 57.0% cheaper per delivered page.
 
-That run had n=16, one machine and one IP. False accepts were judged by ratchet's own `classify`, so read them as lower bounds. Whether the trade is worth taking depends on what a page is worth to you. [The run and its limits](docs/deep-tier-verdict.md). Every run is listed in [docs/benchmarks.md](docs/benchmarks.md).
+That run had n=16, one machine and one IP. False accepts were judged by ratchet's own `classify`, so read them as lower bounds. Whether the trade is worth taking depends on what a page is worth to you. [The run and its limits](docs/deep-tier-verdict.md).
+
+A larger rerun on 24 December 2026, with 110 real pages from 14 hard sites, did not win. On repeat passes ratchet was 20.4% cheaper per delivered page than the stateless arm but delivered 2.3 points less, and on pass 3 it cost more than the arm with no memory. The cause is not yet measured. [The 110-page run](docs/deep110-verdict.md).
+
+Every run is listed in [docs/benchmarks.md](docs/benchmarks.md).
 
 ## What it does not do
 

@@ -1,0 +1,129 @@
+{
+ "rows": [
+  {
+   "arm": "ratchet",
+   "pass": 1,
+   "urls": 110,
+   "delivered": 67,
+   "cost_units": 2003.2,
+   "denied": 0,
+   "false_accepts": 0,
+   "seconds": 359.8,
+   "cost_per_delivered": 29.9,
+   "delivery_rate": 60.9
+  },
+  {
+   "arm": "stateless",
+   "pass": 1,
+   "urls": 110,
+   "delivered": 70,
+   "cost_units": 5179.4,
+   "denied": 0,
+   "false_accepts": 0,
+   "seconds": 621.5,
+   "cost_per_delivered": 73.99,
+   "delivery_rate": 63.6
+  },
+  {
+   "arm": "naive",
+   "pass": 1,
+   "urls": 110,
+   "delivered": 79,
+   "cost_units": 110.0,
+   "denied": 0,
+   "false_accepts": 15,
+   "seconds": 184.9,
+   "cost_per_delivered": 1.39,
+   "delivery_rate": 71.8
+  },
+  {
+   "arm": "naive",
+   "pass": 2,
+   "urls": 110,
+   "delivered": 79,
+   "cost_units": 110.0,
+   "denied": 0,
+   "false_accepts": 15,
+   "seconds": 189.0,
+   "cost_per_delivered": 1.39,
+   "delivery_rate": 71.8
+  },
+  {
+   "arm": "stateless",
+   "pass": 2,
+   "urls": 110,
+   "delivered": 70,
+   "cost_units": 5177.2,
+   "denied": 0,
+   "false_accepts": 0,
+   "seconds": 621.9,
+   "cost_per_delivered": 73.96,
+   "delivery_rate": 63.6
+  },
+  {
+   "arm": "ratchet",
+   "pass": 2,
+   "urls": 110,
+   "delivered": 68,
+   "cost_units": 2198.0,
+   "denied": 0,
+   "false_accepts": 0,
+   "seconds": 374.9,
+   "cost_per_delivered": 32.32,
+   "delivery_rate": 61.8
+  },
+  {
+   "arm": "ratchet",
+   "pass": 3,
+   "urls": 110,
+   "delivered": 66,
+   "cost_units": 5810.4,
+   "denied": 0,
+   "false_accepts": 0,
+   "seconds": 682.7,
+   "cost_per_delivered": 88.04,
+   "delivery_rate": 60.0
+  },
+  {
+   "arm": "stateless",
+   "pass": 3,
+   "urls": 110,
+   "delivered": 69,
+   "cost_units": 5324.4,
+   "denied": 0,
+   "false_accepts": 0,
+   "seconds": 635.0,
+   "cost_per_delivered": 77.17,
+   "delivery_rate": 62.7
+  },
+  {
+   "arm": "naive",
+   "pass": 3,
+   "urls": 110,
+   "delivered": 80,
+   "cost_units": 110.0,
+   "denied": 0,
+   "false_accepts": 16,
+   "seconds": 187.0,
+   "cost_per_delivered": 1.38,
+   "delivery_rate": 72.7
+  }
+ ],
+ "verdict": {
+  "stateless": {
+   "cost_per_delivered": 75.56,
+   "delivery_rate": 63.2,
+   "false_accepts": 0
+  },
+  "ratchet": {
+   "cost_per_delivered": 60.18,
+   "delivery_rate": 60.9,
+   "false_accepts": 0
+  },
+  "naive": {
+   "cost_per_delivered": 1.38,
+   "delivery_rate": 72.2,
+   "false_accepts": 31
+  }
+ }
+}

@@ -7,7 +7,7 @@ The rules for counting a win were fixed before the head-to-head runs, in [what "
 !!! warning "Read this before any number: most of these are bare homepages"
     156 of the 160 URLs in the main benchmark corpus are bare homepages. Hard sites serve their homepage to everyone, because the bot defence lives on search, listing and product pages. Most figures in this repository describe an easier population than the one people build scrapers for.
 
-    The rung-memory and failure-memory runs (1.5%, 75.4%, 68.0%) used that homepage corpus. The hard-tier homepage run (54.0%) used the homepages of 16 hard sites. Only the [deep-page run](deep-tier-verdict.md) (57.0%) asked for product, listing and article URLs, and it had n=16.
+    The rung-memory and failure-memory runs (1.5%, 75.4%, 68.0%) used that homepage corpus. The hard-tier homepage run (54.0%) used the homepages of 16 hard sites. The [16-URL deep-page run](deep-tier-verdict.md) (57.0%) and the [110-URL rerun](deep110-verdict.md) (does not win) asked for product, listing and article URLs.
 
 <div class="rt-runs" markdown>
 
@@ -71,6 +71,13 @@ The rules for counting a win were fixed before the head-to-head runs, in [what "
 <p class="rt-run-meta"><span class="rt-date">2026-08-16</span> <span class="rt-stamp rt-stamp--dead">proposal dropped</span></p>
 
 **[Honest user-agent at rung 1](honest-ua-verdict.md)**. Identifying as a bot cost 8.5 points of delivery on 199 deep URLs. Rung 1 keeps the browser user-agent.
+
+</div>
+
+<div class="rt-run" markdown>
+<p class="rt-run-meta"><span class="rt-date">2026-12-24</span> <span class="rt-stamp rt-stamp--dead">does not win</span></p>
+
+**[110 deep pages on 14 hard sites](deep110-verdict.md)**. The larger rerun of the 16-URL win. On passes 2 and 3, 20.4% cheaper per delivered page than stateless but 2.3 points less delivery, so it fails both halves of the criterion. Pass 3 cost more than the arm with no memory; the cause is not yet measured.
 
 </div>
 
