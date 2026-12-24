@@ -17,12 +17,12 @@ dependencies = []
 # Rungs are optional on purpose. Ratchet degrades to the rungs you actually
 # installed instead of hard-failing on a missing dependency.
 [project.optional-dependencies]
-rung1 = ["httpx>=0.27"]
+rung1 = ["httpx>=0.29.0"]
 rung2 = ["curl-cffi>=0.7"]
 rung3 = ["patchright>=1.47"]
 rung4 = ["camoufox[geoip]>=0.4"]
 crawl4ai = ["crawl4ai>=0.9.6"]
-all = ["httpx>=0.27", "curl-cffi>=0.7", "patchright>=1.47", "camoufox[geoip]>=0.4"]
+all = ["httpx>=0.29.0", "curl-cffi>=0.7", "patchright>=1.47", "camoufox[geoip]>=0.4"]
 dev = ["pytest>=8.0", "ruff>=0.6"]
 
 [tool.hatch.build.targets.wheel]
