@@ -23,7 +23,7 @@ rung3 = ["patchright>=1.47"]
 rung4 = ["camoufox[geoip]>=0.4"]
 crawl4ai = ["crawl4ai>=0.9.6"]
 all = ["httpx>=0.27", "curl-cffi>=0.7", "patchright>=1.47", "camoufox[geoip]>=0.4"]
-dev = ["pytest>=8.0", "ruff>=0.6"]
+dev = ["pytest>=9.2.0", "ruff>=0.6"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["ratchet"]
